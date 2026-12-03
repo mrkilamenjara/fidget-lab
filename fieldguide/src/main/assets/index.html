@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#15191d">
+<title>Facilities Field Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, direct, shop-floor; a senior tech's pocket notebook
+   IDEA: equipment ID tags — every topic is a stamped tag with a 3-letter code
+   PICTURE: the grid of coloured tags is the home screen; tips read like a laminated card
+   COLOUR and TYPE: paper white / charcoal, safety orange accent, tag colours by hazard; Barlow Condensed + Barlow
+   LAYOUT: phone app — header, search, tag grid; topic pages are one calm column */
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f1,#101417);--card:light-dark(#fff,#1a1f23);--ink:light-dark(#15191d,#e7eae5);--mut:light-dark(#5c656d,#9aa4ab);--line:light-dark(#dfe2dc,#2a3137);--acc:light-dark(#d9480f,#ff7a3d);--mark:light-dark(#ffe08a,#6b5300)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#f3f4f1;--card:#fff;--ink:#15191d;--mut:#5c656d;--line:#dfe2dc;--acc:#d9480f;--mark:#ffe08a}@media(prefers-color-scheme:dark){:root{--bg:#101417;--card:#1a1f23;--ink:#e7eae5;--mut:#9aa4ab;--line:#2a3137;--acc:#ff7a3d;--mark:#6b5300}}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,Roboto,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.cd{font-family:"Barlow Condensed","sans-serif-condensed","Roboto Condensed",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:10px 12px;min-height:60px}
+.bar h1{flex:1;margin:0;font-size:26px;line-height:1.05;font-weight:700}
+.bk{width:44px;height:44px;border:0;border-radius:12px;background:var(--card);box-shadow:0 0 0 1px var(--line) inset;display:grid;place-items:center;cursor:pointer}
+.bk[hidden]{display:none}
+.bk svg{width:22px;height:22px}
+</style>
+<header class="top"><div class="bar">
+  <button class="bk" id="back" aria-label="Back" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <h1 id="title">Facilities Field Guide</h1>
+</div></header>
+
+<main class="wrap" id="main">
+
+<style>
+.srch{position:relative;margin:14px 0}
+.srch input{width:100%;height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);padding:0 16px 0 46px;font-size:17px}
+.srch svg{position:absolute;left:14px;top:14px;width:24px;height:24px;color:var(--mut)}
+.emg{display:flex;align-items:center;gap:12px;background:var(--acc);color:#fff;border-radius:14px;padding:12px 14px;margin-bottom:16px;text-decoration:none}
+.emg b{font:700 22px "Barlow Condensed","sans-serif-condensed",sans-serif;display:block;line-height:1.1}
+.emg span{font-size:14px;opacity:.92}
+.tags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:520px){.tags{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tag{position:relative;display:block;text-decoration:none;color:#fff;background:var(--c);border-radius:12px 12px 12px 12px;padding:14px 12px 12px 14px;min-height:104px;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.tag::before{content:"";position:absolute;top:12px;right:12px;width:12px;height:12px;border-radius:50%;background:var(--bg);box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+.tag .cd{font-size:34px;font-weight:700;line-height:1;letter-spacing:.02em}
+.tag .nm{display:block;margin-top:8px;font-weight:600;font-size:16px;line-height:1.2}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.mt{display:grid;justify-items:center;gap:4px;padding:14px 6px;border-radius:12px;background:var(--card);box-shadow:0 0 0 1px var(--line) inset;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;text-align:center}
+.mt svg{width:28px;height:28px;color:var(--acc)}
+.foot{color:var(--mut);font-size:14px;margin-top:22px}
+</style>
+<section id="v-home">
+  <div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="q" type="search" placeholder="Search: cavitation, HF, dew point…" aria-label="Search all tips" autocomplete="off"></div>
+  <div id="results"></div>
+  <div id="homeBody">
+    <a class="emg" id="emg" href="#notes"><div><b id="emgNum">Set your site emergency number</b><span id="emgSub">Tap to add it in My notes. It shows here and on Safety.</span></div></a>
+    <div class="tags" id="tags"></div>
+    <div class="more">
+      <a class="mt" href="#calc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><rect x="8" y="5.5" width="8" height="4" rx="1"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01" stroke-width="2.6" stroke-linecap="round"/></svg>Calculators</a>
+      <a class="mt" href="#pinned"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>Pinned <span id="pinN"></span></a>
+      <a class="mt" href="#notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8.5 12h7M8.5 16h5" stroke-linecap="round"/></svg>My notes</a>
+    </div>
+    <p class="foot">A memory aid, not a procedure. Your site's procedures, the SDS and the manufacturer's manual always win.</p>
+  </div>
+</section>
+
+<style>
+.hero{display:flex;gap:14px;align-items:center;margin:16px 0 8px}
+.hero .tag{min-height:0;width:92px;flex:none;padding:14px 10px 12px}.hero .tag::before{display:none}.hero .tag .cd{font-size:30px}
+.hero p{margin:0;color:var(--mut)}
+.sec h2{font-size:22px;margin:22px 0 8px;display:flex;align-items:center;gap:8px}
+.sec h2::before{content:"";width:6px;height:20px;border-radius:2px;background:var(--c)}
+.tips{list-style:none;margin:0;padding:0;background:var(--card);border-radius:14px;box-shadow:0 0 0 1px var(--line) inset}
+.tips li{display:flex;gap:6px;align-items:flex-start;padding:12px 6px 12px 14px;border-top:1px solid var(--line)}
+.tips li:first-child{border-top:0}
+.tips p{flex:1;margin:0}
+.tips b{font-weight:600}
+.pin{flex:none;width:44px;height:44px;margin:-8px 0;border:0;background:none;cursor:pointer;color:color-mix(in srgb,var(--mut) 45%,transparent);display:grid;place-items:center}
+.pin svg{width:22px;height:22px}
+.pin[aria-pressed=true]{color:var(--acc)}
+.ts{display:grid;gap:8px}
+.tr{background:var(--card);border-radius:14px;box-shadow:0 0 0 1px var(--line) inset;padding:12px 14px;border-left:6px solid var(--c)}
+.tr b{display:block;font-weight:600}
+.tr p{margin:2px 0 0;color:var(--mut)}
+.src{font-size:13px;color:var(--mut);margin-left:4px}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+.empty{color:var(--mut);background:var(--card);border-radius:14px;padding:16px;box-shadow:0 0 0 1px var(--line) inset}
+.emgline{background:var(--acc);color:#fff;border-radius:14px;padding:12px 14px;margin-top:12px;font-weight:600}
+</style>
+<section id="v-topic" hidden></section>
+<section id="v-pinned" hidden></section>
+
+<style>
+.calc{background:var(--card);border-radius:14px;box-shadow:0 0 0 1px var(--line) inset;padding:14px;margin-top:14px}
+.calc h2{margin:0 0 2px;font-size:22px}
+.calc .h{margin:0 0 10px;color:var(--mut);font-size:15px}
+.fr{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.fr label{display:grid;gap:3px;font-size:14px;color:var(--mut);font-weight:600}
+.fr input,.fr select{height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:0 10px;font-size:17px;width:100%}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
+.out div{background:var(--bg);border-radius:10px;padding:8px 10px}
+.out small{display:block;color:var(--mut);font-size:13px}
+.out b{font:700 22px "Barlow Condensed","sans-serif-condensed",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.warn{margin:10px 0 0;font-size:14px;color:var(--acc);font-weight:600}
+</style>
+<section id="v-calc" hidden>
+  <div class="calc"><h2>Resistivity ↔ conductivity</h2><p class="h">Same measurement, upside down. µS/cm = 1 ÷ MΩ·cm.</p>
+    <div class="fr"><label>Value<input id="rv" type="number" inputmode="decimal" value="18.2"></label><label>Unit<select id="ru"><option value="r">MΩ·cm</option><option value="c">µS/cm</option></select></label></div><div class="out" id="ro"></div></div>
+  <div class="calc"><h2>Temperature</h2>
+    <div class="fr"><label>Value<input id="tv" type="number" inputmode="decimal" value="72"></label><label>Unit<select id="tu"><option value="f">°F</option><option value="c">°C</option></select></label></div><div class="out" id="to"></div></div>
+  <div class="calc"><h2>Pressure</h2>
+    <div class="fr"><label>Value<input id="pv" type="number" inputmode="decimal" value="60"></label><label>Unit<select id="pu"><option value="psi">psi</option><option value="bar">bar</option><option value="kpa">kPa</option><option value="inwc">in. w.c.</option></select></label></div><div class="out" id="po"></div></div>
+  <div class="calc"><h2>Flow</h2>
+    <div class="fr"><label>Value<input id="fv" type="number" inputmode="decimal" value="10"></label><label>Unit<select id="fu"><option value="gpm">GPM</option><option value="lpm">L/min</option><option value="m3h">m³/h</option></select></label></div><div class="out" id="fo"></div></div>
+  <div class="calc"><h2>Motor power from amps</h2><p class="h">Measured amps to kW and HP. Use the nameplate power factor, or about 0.85 if unknown.</p>
+    <div class="fr"><label>Volts<input id="ev" type="number" inputmode="decimal" value="480"></label><label>Amps<input id="ea" type="number" inputmode="decimal" value="12"></label><label>Power factor<input id="ep" type="number" inputmode="decimal" value="0.85" step="0.01"></label><label>Phase<select id="eh"><option value="3">3-phase</option><option value="1">1-phase</option></select></label></div><div class="out" id="eo"></div></div>
+  <div class="calc"><h2>Pump speed change</h2><p class="h">Affinity laws for a centrifugal pump on a VFD. Estimates only.</p>
+    <div class="fr"><label>Old speed (Hz or %)<input id="a1" type="number" inputmode="decimal" value="60"></label><label>New speed<input id="a2" type="number" inputmode="decimal" value="50"></label></div><div class="out" id="ao"></div></div>
+  <div class="calc"><h2>Dilution</h2><p class="h">How much concentrate to make a weaker batch (C1 × V1 = C2 × V2). Use the same units for both strengths.</p>
+    <div class="fr"><label>Stock strength<input id="d1" type="number" inputmode="decimal" value="50"></label><label>Target strength<input id="d2" type="number" inputmode="decimal" value="10"></label><label>Final volume<input id="d3" type="number" inputmode="decimal" value="5"></label></div><div class="out" id="do"></div>
+    <p class="warn">Water first, then add the chemical slowly. Never water into acid.</p></div>
+  <div class="calc"><h2>Round tank or sump volume</h2>
+    <div class="fr"><label>Diameter (in)<input id="k1" type="number" inputmode="decimal" value="48"></label><label>Liquid depth (in)<input id="k2" type="number" inputmode="decimal" value="36"></label></div><div class="out" id="ko"></div></div>
+</section>
+
+<style>
+.nf{background:var(--card);border-radius:14px;box-shadow:0 0 0 1px var(--line) inset;padding:14px;margin-top:14px;display:grid;gap:10px}
+.nf label{display:grid;gap:4px;font-weight:600;font-size:15px;color:var(--mut)}
+.nf input,.nf select,.nf textarea{border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:10px;font-size:17px;width:100%}
+.nf textarea{min-height:90px;resize:vertical}
+.btn{min-height:48px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-weight:600;padding:0 18px;cursor:pointer}
+.note{background:var(--card);border-radius:14px;box-shadow:0 0 0 1px var(--line) inset;padding:12px 6px 12px 14px;margin-top:8px;display:flex;gap:8px}
+.note p{flex:1;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.note small{display:block;color:var(--mut);font-size:13px;font-weight:600}
+.del{width:44px;height:44px;border:0;background:none;color:var(--mut);cursor:pointer;flex:none}
+</style>
+<section id="v-notes" hidden>
+  <form class="nf" id="siteF">
+    <label>Site emergency number or extension<input id="sNum" inputmode="tel" placeholder="e.g. ERT extension" autocomplete="off"></label>
+    <label>Who to call (optional)<input id="sWho" placeholder="e.g. Control room, ERT" autocomplete="off"></label>
+    <button class="btn" type="submit">Save</button>
+  </form>
+  <form class="nf" id="noteF">
+    <label>Add your own tip<textarea id="nText" placeholder="Something you learned the hard way, a setpoint, a part number…"></textarea></label>
+    <label>Topic<select id="nTopic"></select></label>
+    <button class="btn" type="submit">Add note</button>
+  </form>
+  <div id="notesList"></div>
+  <p class="foot">Notes stay on this phone only.</p>
+</section>
+
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('fg.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('fg.'+k,JSON.stringify(v))}catch(e){}}};
+
+/* Content. Sections: [heading, items]. An item that is an array is a [symptom, what to check] row. */
+const T=[
+{id:'saf',code:'SAF',name:'Safety basics',c:'#c92a2a',blurb:'Before any job. Read once, follow every time.',s:[
+['Before you start',[
+'Read the SDS and your site procedure before working on anything chemical. This guide is a memory aid, not a procedure.',
+'Know where the nearest eyewash and safety shower are before you start, and make sure the path is clear.',
+'Eyewash or shower: flush for at least 15 minutes, holding eyelids open, and take off contaminated clothing while flushing.',
+'Don\'t work alone on high-hazard jobs: HF, confined spaces, energized electrical.',
+'If a toxic gas alarm sounds, leave the area the way your site procedure says. Don\'t go look.',
+'Report near misses. The next person might not be as lucky.']],
+['Lockout / tagout',[
+'Notify, shut down normally, then isolate <b>every</b> energy source: electrical, pneumatic, hydraulic, stored pressure, gravity, chemical.',
+'Apply your own lock and tag, release stored energy, then try to start it to prove it\'s dead.',
+'Your lock, your key. Never remove someone else\'s lock.',
+'Chemical lines: drain, flush and verify before breaking a joint. Assume there\'s liquid behind every valve.',
+'When opening a flange, loosen the bolts on the far side first so any spray goes away from you.',
+'Sumps, pits and tanks are usually confined spaces: permit, air testing and an attendant before anyone goes in.']],
+['How to troubleshoot',[
+['Ask what changed','Most failures follow maintenance, a power blip, a setpoint change or a new chemical delivery.'],
+['Check the simple things first','Power, breaker, valve positions, air supply, hand/off/auto switch, alarms on the controller.'],
+['Compare to a twin','The sister pump, the other train or the other dryer shows you what normal looks like.'],
+['Write readings down first','Pressures, amps, levels and alarms before you touch anything. It helps you and the next shift.']]]]},
+{id:'pmp',code:'PMP',name:'Pumps',c:'#1864ab',blurb:'Centrifugal, mag-drive, diaphragm (AODD) and metering pumps.',s:[
+['Tips',[
+'Never run a centrifugal pump dry. Mag-drive and seal-less pumps can wreck their bearings in seconds without liquid.',
+'Don\'t dead-head it. Running against a closed discharge heats the liquid fast and damages the pump.',
+'After any motor or wiring work, bump the motor to check rotation. A pump spinning backwards still moves some liquid, so it can fool you.',
+'Prime before starting: suction valve fully open, vent air from the casing, strainer clean.',
+'Throttle on the discharge side, never the suction side.',
+'Many centrifugals start best with the discharge partly closed, then opened slowly. Check the pump manual.',
+'Mag-drive pumps can decouple: the motor spins but the impeller doesn\'t. Usually overload, solids or running dry. Stop, find the cause, restart.',
+'AODD pumps can\'t push harder than the air you feed them. If one stalls, check air supply, a stuck air valve or a blocked line.',
+'Liquid coming out of an AODD air exhaust means a ruptured diaphragm. Shut it down; the exhaust may be blowing chemical.',
+'Ice on an AODD muffler slows the pump. Dry, clean air helps.',
+'Metering pump lost prime? Usually air in the suction or dirty check valves. Use the bleed valve and clean the check balls.',
+'Log discharge pressure and amps when the pump is healthy. Changes from that are your early warning.']],
+['Troubleshooting',[
+['Sounds like gravel or marbles','Cavitation: the suction is starved. Check the strainer, tank level, suction valve, and liquid temperature.'],
+['Low flow or pressure','Wrong rotation, air in suction, clogged filter, partly closed valve, worn impeller.'],
+['High amps or tripping','Too much flow (discharge wide open), binding, bad bearings, low voltage, lost phase.'],
+['Leaking at the shaft','Seal failure. Look for dry running, misalignment or chemical attack before installing a new seal.'],
+['Vibration','Misalignment, loose base bolts, worn bearings, cavitation, debris in the impeller.'],
+['Motor running hot','Overload, blocked fan cover, dirty motor, single-phasing.']]]]},
+{id:'smp',code:'SMP',name:'Sumps & lift stations',c:'#5f3dc4',blurb:'Waste sumps, level controls and pH neutralization.',s:[
+['Tips',[
+'Know your waste streams. Acid, HF, caustic, solvent and others are usually kept separate. Never pump one into another.',
+'Most sumps run lead/lag pumps with a high-level alarm. Test the high-level alarm on schedule, not just the pumps.',
+'Floats and level switches get coated and stick. Clean and test them during PMs.',
+'Treat any leak alarm on double-contained pipe as a real chemical leak until proven otherwise.',
+'A sump pit is usually a confined space. Clean and inspect from outside when you can.',
+'pH probes: calibrate with fresh buffers (usually 7 first, then 4 or 10). Keep them wet in storage solution. Never store them in DI water.',
+'A slow or drifting pH probe is often just coated. Clean it per the manual, then recalibrate.',
+'A check valve that bangs on pump stop is water hammer. One that leaks lets the pit refill from the discharge line.']],
+['Troubleshooting',[
+['Pump runs but level won\'t drop','Closed discharge valve, clogged inlet, air-locked, mag drive decoupled, wrong rotation.'],
+['High-level alarm, pumps not running','Tripped breaker or overload, controller in Hand/Off, float stuck low, failed level transmitter.'],
+['Pump never shuts off','Float stuck high, failed transmitter, or inflow higher than the pump can handle.'],
+['Pump short-cycles','Floats too close together, leaking check valve, sticky float.'],
+['pH stuck near 7','Dead or broken probe, or a cable fault. Check it in a buffer.'],
+['Odor near the sump','Lid seals, sump exhaust, and floor drains with dry traps (pour water in to refill them).']]]]},
+{id:'elc',code:'ELC',name:'Breakers & electrical',c:'#e67700',blurb:'Panels, breakers, motors and meters.',s:[
+['Tips',[
+'Only qualified, authorized people work on or near exposed energized parts. Check the arc-flash label for the PPE.',
+'Test before touch, live-dead-live: check your meter on a known live source, test the circuit, then check the meter again.',
+'A non-contact tester is a quick check, never proof that something is dead.',
+'A tripped breaker usually sits in the middle. To reset, push it fully OFF first, then ON.',
+'A trip means something is wrong. Reset once at most. If it trips again, find the cause first.',
+'Never tape, tie or hold a breaker on.',
+'Common US fab voltages: 480 V three-phase for big motors, 277 V lighting, 208/120 V outlets and small loads. Know which panel you\'re in.',
+'Clamp meters go around <b>one</b> conductor. Around a whole cable the currents cancel and you read near zero.',
+'Compare amps on all three phases. A big imbalance points to a bad connection, a failing motor or a lost phase.',
+'Motor overloads in the starter trip separately from the breaker. Let them cool, then reset at the starter.',
+'VFDs: read and write down the fault code before resetting. Capacitors stay charged after power-off; wait the time on the label and verify.',
+'GFCI outlets: press TEST monthly. It should click off. Press RESET to restore.']],
+['Troubleshooting',[
+['Trips instantly','Short circuit or ground fault. Don\'t keep resetting; have the load tested (megger).'],
+['Trips after running a while','Overload: too much load, motor working too hard, hot panel or loose connection.'],
+['Motor hums, won\'t start','Lost phase, seized pump or bearing, bad start capacitor on single-phase motors.'],
+['Dead, but breaker is fine','Disconnect off, blown fuses, control transformer fuse, E-stop pushed in, interlock open.']]]]},
+{id:'diw',code:'DIW',name:'DI / UPW water',c:'#0b7285',blurb:'RO, ion exchange, UV, polishing loop.',s:[
+['How the system flows',[
+'Typical order: pretreatment (multimedia, carbon, softener) → RO → degasifier → ion exchange or EDI → storage → UV → polishing (mixed beds, final filters/UF) → loop to tools and back.',
+'Ultrapure water at 25 °C is 18.18 MΩ·cm (shown as 18.2). Anything lower means something is getting into the water.']],
+['Tips',[
+'RO membranes are damaged by chlorine. The carbon or dechlor chemical upstream protects them. Watch free chlorine on the RO feed.',
+'Track RO % rejection, pressure drop and permeate flow. Rising pressure drop = fouling. Falling rejection = membrane damage or leaking O-rings.',
+'Mixed-bed resin wears out gradually. Falling outlet resistivity with normal temperature usually means time to swap.',
+'UV: 254 nm kills bacteria; 185 nm breaks down organics (TOC). Lamps lose output before they go dark, so change them on hours.',
+'Handle UV quartz sleeves with clean gloves. Fingerprints bake on and block light. Never look at a lit UV lamp.',
+'New filters and resin need flushing to spec (resistivity, TOC, particles) before going online.',
+'Dead legs grow bacteria. Keep the loop moving and don\'t leave long stagnant branches.',
+'Use only clean, UPW-rated parts (PVDF, PFA). One wrong fitting or a greased O-ring can contaminate the whole loop.']],
+['Troubleshooting',[
+['Resistivity dropping','Exhausted resin, a valve leaking lower-grade water in, bad temperature sensor, contamination after maintenance.'],
+['TOC rising','Aging or failed UV lamp, new parts not flushed, RO problem, bacterial growth.'],
+['Low pressure at tools','Filter pressure drop high, pump problem, unusual demand, a drain left open.'],
+['Bacteria counts up','Dead legs, low flow, UV problem. Usually needs a sanitization per site procedure.']]]]},
+{id:'res',code:'RES',name:'Resistivity meters',c:'#1098ad',blurb:'Resistivity and conductivity sensors and readings.',s:[
+['Tips',[
+'Resistivity (MΩ·cm) and conductivity (µS/cm) are the same thing upside down: µS/cm = 1 ÷ MΩ·cm. So 18.2 MΩ·cm = 0.055 µS/cm.',
+'Pure water readings shift about 5% per °C near 25 °C. Meters compensate to 25 °C; make sure compensation is on and set for pure water.',
+'If a reading looks off, compare compensated and raw values. A bad temperature sensor throws off the compensated number.',
+'The cell constant must match the sensor: 0.01 for UPW, 0.1 or higher for less pure water. Wrong constant, wrong reading.',
+'Bubbles on the sensor cause spikes and noise. Mount sensors so they stay full and air can vent.',
+'Low or no flow past a UPW sensor reads low. Keep steady flow.',
+'At UPW levels, verify with a calibrated reference meter in series, not with standard solutions.',
+'Moisture in a connector reads like bad water. Check cables and connectors.',
+'Handheld meters: rinse the probe in the sample before reading, not just in DI.']],
+['Troubleshooting',[
+['Reading jumps around','Bubbles, loose connector, electrical noise (a VFD nearby), low flow.'],
+['Reads unusually high or pegged','Sensor dry, full of air or disconnected. An open circuit looks like perfect water.'],
+['Two meters disagree','Different compensation settings or cell constants, or one sensor is fouled.']]]]},
+{id:'flo',code:'FLO',name:'Flow meters',c:'#2b8a3e',blurb:'Paddlewheel, magmeter, ultrasonic, rotameter, vortex.',s:[
+['Tips',[
+'Paddlewheels need straight pipe: roughly 10 pipe diameters upstream and 5 downstream. Elbows and valves too close = bad readings.',
+'Paddlewheels wear and catch debris. Spin-check them during PMs and set the K-factor for the exact fitting and pipe size.',
+'<b>Magnetic flow meters (magmeters) don\'t work on DI or UPW water.</b> They need conductive liquid.',
+'Ultrasonic clamp-on: enter the right pipe size, wall thickness and material, use couplant, and mount on the side of a horizontal pipe, not the top where air collects.',
+'Rotameters: mount vertical and read where the maker says, usually the top edge of a flat float or the middle of a ball. They\'re calibrated for one fluid.',
+'Vortex meters have a minimum flow. Below it they read zero.',
+'Every meter needs a full pipe. Air pockets cause errors.',
+'4–20 mA signals: 4 mA is zero, 20 mA is full scale. Below about 3.8 mA or 0 mA usually means a wiring or meter fault.']],
+['Troubleshooting',[
+['Reads zero but there\'s flow','No power or wiring fault, paddle seized, magmeter on DI water, vortex below its minimum.'],
+['High or jumpy reading','Air in the line, turbulence from a nearby fitting, wrong K-factor or pipe size, electrical noise.'],
+['Slowly drifting','Fouling or wear. Clean, inspect, verify against another meter.']]]]},
+{id:'acd',code:'ACD',name:'Acids',c:'#e03131',blurb:'Sulfuric, HF, hydrochloric, nitric, phosphoric, peroxide.',s:[
+['Rules',[
+'<b>Add acid to water</b>, never water to acid. Water into strong acid can boil and spatter.',
+'Know the chemical before you touch the line: tags, line labels, SDS.',
+'PPE per the SDS and site rules. Typically chemical goggles plus face shield, acid apron or suit, and gloves rated for that chemical.',
+'Keep acids away from bases, and oxidizers away from organics, in storage, waste and spill cleanup.',
+'Bleach plus any acid makes chlorine gas. Never mix.']],
+['Common fab acids',[
+['Hydrofluoric (HF, BOE)','Goes through skin and attacks deep tissue and bone calcium. Dilute HF burns may not hurt for hours. Any suspected contact: flush right away, apply calcium gluconate gel, get medical help. Always an emergency. Know where the calcium gluconate is.'],
+['Sulfuric (H₂SO₄)','Very corrosive, gets very hot when diluted, chars organics. Often used hot.'],
+['Piranha (sulfuric + peroxide)','Very hot and reacts violently with organic solvents. Never put it in a closed container.'],
+['Hydrochloric (HCl)','Fumes heavily and corrodes nearby metal.'],
+['Nitric (HNO₃)','Strong oxidizer. Reacts violently with organics like IPA and acetone. Keep it out of solvent waste.'],
+['Phosphoric (H₃PO₄)','Often used hot. Fumes less, still burns.'],
+['Hydrogen peroxide (H₂O₂)','Oxidizer. Breaks down and builds pressure, so it needs vented containers.']]],
+['Leaks and spills',[
+['Small spill','Follow the site spill procedure. Use an acid-rated spill kit and neutralize slowly; expect fizzing and heat.'],
+['Large spill or fumes','Leave the area and call your emergency response team.'],
+['Crust or crystals at a fitting','A slow leak. Plan the repair before it gets worse.'],
+['Fumes in a chemical cabinet','Leak or exhaust problem. Check the cabinet exhaust.']]]]},
+{id:'bas',code:'BAS',name:'Bases (caustics)',c:'#9c36b5',blurb:'NaOH, KOH, ammonium hydroxide, TMAH.',s:[
+['Rules',[
+'Bases can be worse than acids on eyes and skin because they keep penetrating. Flush right away for at least 15 minutes.',
+'If your skin feels slippery, the base is already dissolving it. Go flush.',
+'Diluting caustic gives off heat. Add it slowly to water.',
+'Neutralizing acid with base also makes heat. Go slowly with dilute solutions.',
+'Ammonia plus bleach makes toxic chloramine gas. Never mix.',
+'Caustic attacks aluminum and zinc and makes hydrogen. No aluminum tools or containers.']],
+['Common fab bases',[
+['TMAH (developer)','Toxic through the skin. Concentrated TMAH contact has killed workers. Any skin contact is an emergency: flush and get medical help right away.'],
+['Sodium hydroxide (NaOH)','Used in neutralization and scrubbers. Gets hot when diluted.'],
+['Potassium hydroxide (KOH)','Used for etching. Same hazards as NaOH.'],
+['Ammonium hydroxide (NH₄OH)','Strong ammonia vapor that hits eyes and lungs. Part of SC-1 clean with peroxide.']]],
+['Troubleshooting',[
+['White crystals at a fitting','Dried caustic from a slow leak.'],
+['Neutralization overshoots','Slow or fouled pH probe, dosing pump too big or stuck on.']]]]},
+{id:'cda',code:'CDA',name:'Compressors & CDA',c:'#495057',blurb:'Air compressors, dryers, filters, clean dry air.',s:[
+['Tips',[
+'Check that auto drains actually drain (press the test button). A failed drain floods the dryer and sends water downstream.',
+'Refrigerated dryers give about 35–39 °F (2–4 °C) pressure dew point. Desiccant dryers reach −40 °F/°C or lower; fab CDA usually needs desiccant.',
+'Watch dryer pressure drop and dew point. A rising dew point means wet air heading for the tools.',
+'Oil-flooded units: check oil level and watch for oil carryover. Fab CDA usually comes from oil-free compressors.',
+'A hot room makes a hot compressor. Keep intake air cool and coolers clean.',
+'Leaks waste a lot of money. Find them with an ultrasonic leak detector or soapy water when it\'s quiet.',
+'Belt drives: check tension and wear. Misaligned pulleys eat belts.',
+'Before working on air lines, isolate <b>and</b> bleed down. A gauge at zero isn\'t proof.',
+'Change particulate and coalescing filters on pressure drop or schedule, and check coalescer drains.',
+'Never point compressed air at anyone. Air for cleaning must be reduced below 30 psi (OSHA).']],
+['Troubleshooting',[
+['Won\'t load','Pressure still above the cut-in setpoint, inlet valve stuck, control fault.'],
+['High temperature shutdown','Dirty cooler, low oil, hot room, failed fan or thermostatic valve.'],
+['Low pressure at tools','Leaks, clogged filters, demand above capacity, dryer problem, regulator.'],
+['Water in the lines','Failed drain, dryer off or overloaded, bypass valve open.']]]]},
+{id:'exh',code:'EXH',name:'Exhaust & scrubbers',c:'#868e96',blurb:'Exhaust systems, static pressure, wet scrubbers.',s:[
+['Tips',[
+'Exhaust types stay separate: general/heat, acid, caustic, solvent, and toxic process exhaust (often through point-of-use abatement). Don\'t cross-connect.',
+'Static pressure is read in inches of water column (in. w.c.). Know the normal number at key points.',
+'Losing exhaust at a tool usually trips an interlock. Check dampers and ductwork before blaming the tool.',
+'Wet scrubber checklist: recirculation pump running, spray nozzles clear, packing not fouled, pH in range, makeup water flowing, blowdown working.',
+'Acid scrubbers dose caustic to neutralize. Low pH = dosing problem. High pH = overdosing or a stuck pump.',
+'Fans: check belts, bearing heat and vibration, and make sure the standby fan really starts.']],
+['Troubleshooting',[
+['Low static pressure at a tool','Damper closed or failed, duct leak or disconnected, fan problem.'],
+['Scrubber pressure drop high','Plugged packing or mist eliminator, too much recirculation flow.'],
+['Odor at a tool','Possible exhaust loss. Stop and report per site procedure.']]]]},
+{id:'pcw',code:'PCW',name:'Cooling water & chillers',c:'#3b5bdb',blurb:'Process cooling water loops and chillers.',s:[
+['Tips',[
+'PCW loops are usually closed. Watch supply temperature, return temperature and the pressure difference between them.',
+'Strainers clog. Check the pressure drop across them.',
+'Rising makeup water usage on a closed loop means a leak somewhere.',
+'Chillers: check refrigerant pressures and approach temperatures, keep condenser coils or tubes clean, and read alarm history.',
+'Closed loops need water treatment (inhibitor, biocide). Test on schedule.',
+'Exercise isolation valves now and then so they work when you need them.']],
+['Troubleshooting',[
+['Tool alarms high temperature','Supply temperature high, low flow (closed valve, clogged strainer or tool filter), air in the line.'],
+['Loop pressure dropping','Leak, expansion tank problem, makeup turned off.']]]]},
+{id:'fsc',code:'FSC',name:'Floor scrubbers',c:'#2f9e44',blurb:'Battery walk-behind and ride-on scrubbers.',s:[
+['Tips',[
+'Before use: battery charged, solution tank filled at the right chemical ratio, recovery tank empty and clean, squeegee and pads in good shape.',
+'Too much chemical makes foam that gets into the vacuum motor. Measure it; don\'t eyeball it.',
+'Flooded lead-acid batteries: add distilled water <b>after</b> charging, not before (unless the plates are showing).',
+'Charge in a ventilated area. Charging lead-acid batteries gives off hydrogen.',
+'Charge fully after each use. Lithium batteries follow different rules; check the manual.',
+'Empty and rinse the recovery tank after every use and leave the lid open to dry. Clean the float shut-off and debris trap.',
+'Squeegee blades usually have 4 usable edges. Rotate or flip them when the edge rounds over.',
+'Match pads or brushes to the floor. Aggressive pads strip sealed or coated floors.',
+'In cleanroom or gowning areas, use only approved machines, chemicals and methods.']],
+['Troubleshooting',[
+['Streaks or water trails','Worn or nicked squeegee, debris under the blade, wrong angle or height, clogged hose.'],
+['No suction','Recovery tank full (float closed), leaking lid gasket, clogged hose, drain hose cap off.'],
+['No solution flow','Tank empty, clogged filter or solenoid, valve off.'],
+['Won\'t move or power on','Battery low, key or seat switch, tripped breaker or reset button.']]]]},
+{id:'tls',code:'TLS',name:'Tools & fittings',c:'#1c7ed6',blurb:'Meters, wrenches, tube fittings and plastic pipe.',s:[
+['Meters and testers',[
+'Multimeter: check the jack before you test. Leads left in the amps jack on a voltage test means a blown fuse or an arc. Use CAT III or IV meters in panels.',
+'Megger (insulation tester) only on de-energized, disconnected circuits.',
+'IR thermometers and thermal cameras find hot spots in panels, bearings and motors. Shiny metal reads falsely low.',
+'Handy kit: ultrasonic leak detector, soap solution, pH paper, flashlight, inspection mirror or camera.']],
+['Hand tools',[
+'Click torque wrenches: store at the lowest setting, and don\'t use them as a breaker bar.',
+'Use a strap wrench on plastic and polished parts so you don\'t scar them.',
+'Use a tubing cutter for a square cut on plastic tube. Deburr metal tube.']],
+['Fittings and pipe',[
+'Swagelok-type tube fittings: 1/4" to 1" tube, finger-tight then 1¼ turns. 1/16" to 3/16": ¾ turn. Mark the nut at 6 o\'clock to count. Verify with a gap gauge. Check the fitting maker\'s instructions.',
+'Plastic NPT threads: PTFE tape, hand-tight plus 1–2 turns. Over-tightening cracks the female fitting.',
+'PVC or CPVC solvent weld: square cut, deburr, primer then cement on both pieces, push in with a quarter turn, hold about 30 seconds. Cure per the cement chart before pressure testing. Use the cement rated for that pipe.',
+'PVDF, PP and PFA can\'t be glued. They\'re heat-fused or use mechanical fittings.',
+'Common pipe: PVC (cold water, drains), CPVC (warmer water), PP (acid waste), PVDF (UPW and chemicals), PFA/PTFE (high-purity chemicals), 316L stainless (gases and some chemicals). Your site spec decides.',
+'Label new pipe with contents and flow direction.']]]}
+];
+
+/* helpers */
+let pins=store.get('pins',[]),notes=store.get('notes',[]),site=store.get('site',{num:'',who:''});
+const pinSvg='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>';
+const tagHTML=t=>`<a class="tag" href="#t-${t.id}" style="--c:${t.c}"><span class="cd">${t.code}</span><span class="nm">${esc(t.name)}</span></a>`;
+function itemHTML(t,si,ii,it,hl){const id=`${t.id}.${si}.${ii}`,on=pins.includes(id);
+  if(Array.isArray(it))return `<div class="tr" style="--c:${t.c}"><b>${hl(it[0])}</b><p>${hl(it[1])}</p></div>`;
+  return `<li><p>${hl(it)}</p><button class="pin" data-pin="${id}" aria-pressed="${on}" aria-label="${on?'Unpin':'Pin'} this tip">${pinSvg}</button></li>`}
+function secHTML(t,si,sec,hl=x=>x){const rows=Array.isArray(sec[1][0]);
+  const body=sec[1].map((it,ii)=>itemHTML(t,si,ii,it,hl)).join('');
+  return `<div class="sec" style="--c:${t.c}"><h2>${esc(sec[0])}</h2>${rows?`<div class="ts">${body}</div>`:`<ul class="tips">${body}</ul>`}</div>`}
+function topicNotes(id){const n=notes.filter(x=>x.t===id);return n.length?`<div class="sec"><h2>My notes</h2>${n.map(noteHTML).join('')}</div>`:''}
+function noteHTML(n){const t=T.find(x=>x.id===n.t);return `<div class="note"><p><small>${t?esc(t.name):'General'}</small>${esc(n.x)}</p><button class="del" data-del="${n.id}" aria-label="Delete note">✕</button></div>`}
+const emgText=()=>site.num?`Emergency: ${esc(site.num)}${site.who?' · '+esc(site.who):''}`:'';
+
+/* views */
+const views=['home','topic','pinned','calc','notes'];
+function showView(v,title){views.forEach(n=>$('#v-'+n).hidden=n!==v);$('#title').textContent=title;$('#back').hidden=v==='home';scrollTo(0,0)}
+function route(){const h=location.hash.slice(1);
+  if(h.startsWith('t-')){const t=T.find(x=>x.id===h.slice(2));if(t){renderTopic(t);return}}
+  if(h==='pinned'){renderPinned();return}
+  if(h==='calc'){showView('calc','Calculators');calcAll();return}
+  if(h==='notes'){renderNotes();showView('notes','My notes');return}
+  renderHome();showView('home','Facilities Field Guide')}
+addEventListener('hashchange',route);
+$('#back').addEventListener('click',()=>{if(history.length>1)history.back();else location.hash=''});
+
+function renderHome(){$('#tags').innerHTML=T.map(tagHTML).join('');$('#pinN').textContent=pins.length?`(${pins.length})`:'';
+  if(site.num){$('#emgNum').textContent='Emergency: '+site.num;$('#emgSub').textContent=site.who||'Tap to change in My notes'}
+  else{$('#emgNum').textContent='Set your site emergency number';$('#emgSub').textContent='Tap to add it in My notes. It shows here and on Safety.'}}
+function renderTopic(t){const e=t.id==='saf'?(site.num?`<div class="emgline">${emgText()}</div>`:`<a class="emgline" style="display:block;text-decoration:none" href="#notes">Add your site emergency number in My notes</a>`):'';
+  $('#v-topic').innerHTML=`<div class="hero"><span class="tag" style="--c:${t.c}"><span class="cd">${t.code}</span></span><p>${esc(t.blurb)}</p></div>${e}${t.s.map((s,i)=>secHTML(t,i,s)).join('')}${topicNotes(t.id)}<p class="foot">A memory aid, not a procedure. Site procedures, the SDS and the manufacturer's manual win.</p>`;
+  showView('topic',t.name)}
+function findItem(id){const [ti,si,ii]=id.split('.');const t=T.find(x=>x.id===ti);const it=t&&t.s[si]&&t.s[si][1][ii];return it?{t,si:+si,ii:+ii,it}:null}
+function renderPinned(){const list=pins.map(findItem).filter(Boolean);
+  $('#v-pinned').innerHTML=list.length?`<ul class="tips" style="margin-top:14px">${list.map(p=>itemHTML(p.t,p.si,p.ii,p.it,x=>x).replace('<p>',`<p><small class="src" style="display:block;margin:0;font-weight:600">${esc(p.t.name)}</small>`)).join('')}</ul>`:'<p class="empty" style="margin-top:14px">Nothing pinned yet. Tap the star next to any tip to keep it here.</p>';
+  showView('pinned','Pinned tips')}
+function renderNotes(){$('#sNum').value=site.num;$('#sWho').value=site.who;
+  $('#nTopic').innerHTML='<option value="">General</option>'+T.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');
+  $('#notesList').innerHTML=notes.length?notes.slice().reverse().map(noteHTML).join(''):''}
+
+/* pins + deletes */
+document.addEventListener('click',e=>{const p=e.target.closest('[data-pin]');if(p){const id=p.dataset.pin,on=!pins.includes(id);pins=on?[...pins,id]:pins.filter(x=>x!==id);store.set('pins',pins);
+    p.setAttribute('aria-pressed',on);p.setAttribute('aria-label',on?'Unpin this tip':'Pin this tip');$('#pinN').textContent=pins.length?`(${pins.length})`:'';if(location.hash==='#pinned'&&!on)renderPinned();return}
+  const d=e.target.closest('[data-del]');if(d){notes=notes.filter(n=>n.id!==d.dataset.del);store.set('notes',notes);renderNotes();route()}});
+$('#siteF').addEventListener('submit',e=>{e.preventDefault();site={num:$('#sNum').value.trim(),who:$('#sWho').value.trim()};store.set('site',site);location.hash=''});
+$('#noteF').addEventListener('submit',e=>{e.preventDefault();const x=$('#nText').value.trim();if(!x)return;notes.push({id:String(Date.now()),t:$('#nTopic').value,x});store.set('notes',notes);$('#nText').value='';renderNotes()});
+
+/* search */
+const strip=s=>s.replace(/<[^>]+>/g,'');
+$('#q').addEventListener('input',()=>{const q=$('#q').value.trim().toLowerCase(),words=q.split(/\s+/).filter(Boolean);
+  if(!words.length){$('#results').innerHTML='';$('#homeBody').hidden=false;return}
+  $('#homeBody').hidden=true;const re=new RegExp('('+words.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');
+  const hl=s=>esc(strip(s)).replace(re,'<mark>$1</mark>');let out='',n=0;
+  for(const t of T){const hit=[];t.s.forEach((s,si)=>s[1].forEach((it,ii)=>{const txt=(Array.isArray(it)?it.join(' '):strip(it)).toLowerCase()+' '+t.name.toLowerCase();if(words.every(w=>txt.includes(w)))hit.push([si,ii,it])}));
+    if(hit.length){n+=hit.length;const rows=hit.filter(h=>Array.isArray(h[2])),tips=hit.filter(h=>!Array.isArray(h[2]));
+      out+=`<div class="sec" style="--c:${t.c}"><h2>${esc(t.name)}</h2>${tips.length?`<ul class="tips">${tips.map(h=>itemHTML(t,h[0],h[1],h[2],hl)).join('')}</ul>`:''}${rows.length?`<div class="ts" style="margin-top:8px">${rows.map(h=>itemHTML(t,h[0],h[1],h[2],hl)).join('')}</div>`:''}</div>`}}
+  for(const nt of notes){if(words.every(w=>nt.x.toLowerCase().includes(w))){n++;out+=noteHTML(nt)}}
+  $('#results').innerHTML=n?out:`<p class="empty">No tips match “${esc(q)}”. Try a shorter word.</p>`});
+
+/* calculators */
+const num=id=>parseFloat($(id).value),fmt=(v,d=2)=>isFinite(v)?(Math.abs(v)>=1000?v.toLocaleString(undefined,{maximumFractionDigits:0}):+v.toFixed(d)+''):'–';
+const box=(l,v)=>`<div><small>${l}</small><b>${v}</b></div>`;
+const C={
+  r(){const v=num('#rv'),u=$('#ru').value;const r=u==='r'?v:1/v,c=u==='c'?v:1/v;$('#ro').innerHTML=box('Resistivity',fmt(r,3)+' MΩ·cm')+box('Conductivity',fmt(c,3)+' µS/cm')},
+  t(){const v=num('#tv'),u=$('#tu').value;const c=u==='c'?v:(v-32)*5/9,f=u==='f'?v:v*9/5+32;$('#to').innerHTML=box('Celsius',fmt(c,1)+' °C')+box('Fahrenheit',fmt(f,1)+' °F')},
+  p(){const v=num('#pv'),u=$('#pu').value,k={psi:1,bar:14.5038,kpa:0.145038,inwc:1/27.68}[u],psi=v*k;$('#po').innerHTML=box('psi',fmt(psi,2))+box('bar',fmt(psi/14.5038,3))+box('kPa',fmt(psi/0.145038,1))+box('in. w.c.',fmt(psi*27.68,1))},
+  f(){const v=num('#fv'),u=$('#fu').value,g=v*{gpm:1,lpm:1/3.78541,m3h:1/0.227125}[u];$('#fo').innerHTML=box('GPM',fmt(g,2))+box('L/min',fmt(g*3.78541,1))+box('m³/h',fmt(g*0.227125,2))},
+  e(){const V=num('#ev'),I=num('#ea'),pf=num('#ep'),ph=$('#eh').value;const kw=(ph==='3'?Math.sqrt(3):1)*V*I*pf/1000;$('#eo').innerHTML=box('Power in',fmt(kw,2)+' kW')+box('About',fmt(kw/0.746,1)+' HP in')+box('kVA',fmt(kw/pf,2))},
+  a(){const r=num('#a2')/num('#a1');$('#ao').innerHTML=box('Flow',fmt(r*100,0)+'%')+box('Head / pressure',fmt(r*r*100,0)+'%')+box('Power',fmt(r**3*100,0)+'%')},
+  d(){const c1=num('#d1'),c2=num('#d2'),v2=num('#d3');const v1=c2*v2/c1;$('#do').innerHTML=c2>=c1?'<div><small>Check</small><b>Target must be weaker than stock</b></div>':box('Concentrate',fmt(v1,2))+box('Water (put in first)',fmt(v2-v1,2))},
+  k(){const d=num('#k1'),h=num('#k2');const gal=Math.PI*(d/2)**2*h/231;$('#ko').innerHTML=box('Gallons',fmt(gal,1))+box('Liters',fmt(gal*3.78541,0))+box('Gallons per inch',fmt(gal/h,2))}
+};
+function calcAll(){for(const k in C)C[k]()}
+$('#v-calc').addEventListener('input',e=>{const id=(e.target.id||'')[0];if(C[id])C[id]()});
+
+route();
+}
+</script>
+</body>
+</html>

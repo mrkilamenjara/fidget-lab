@@ -14,3 +14,16 @@ once to allow installs from your browser.
 
 The whole app is one web page: `app/src/main/assets/index.html`. Edit it and push;
 a new APK appears on the Releases page a few minutes later.
+
+# Facilities Field Guide (`fieldguide/`)
+
+A pocket cheat sheet for fab facilities techs: pumps, sumps, breakers, DI/UPW water,
+resistivity and flow meters, acids, bases, compressors and CDA, exhaust and scrubbers,
+cooling water, floor scrubbers, tools and fittings. Search everything, pin tips, add
+your own notes, and use quick calculators. Works offline.
+
+The app is one web page: `fieldguide/src/main/assets/index.html`. Download
+`FieldGuide.apk` from the Releases page.
+
+A memory aid, not a procedure: site procedures, the SDS and the manufacturer's
+manual always come first.

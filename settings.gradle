@@ -6,4 +6,4 @@ dependencyResolutionManagement {
     repositories { google(); mavenCentral() }
 }
 rootProject.name = "FidgetLab"
-include ':app'
+include ':app', ':fieldguide'

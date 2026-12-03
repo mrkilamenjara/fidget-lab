@@ -26,18 +26,24 @@ jobs:
       - name: Build the app
         run: gradle assembleDebug --no-daemon --stacktrace
 
-      - name: Name the APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk FidgetLab.apk
+      - name: Name the APKs
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk FidgetLab.apk
+          cp fieldguide/build/outputs/apk/debug/fieldguide-debug.apk FieldGuide.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: FidgetLab-apk
-          path: FidgetLab.apk
+          name: apks
+          path: |
+            FidgetLab.apk
+            FieldGuide.apk
 
       - name: Publish a download on the Releases page
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.${{ github.run_number }}
-          name: Fidget Lab v1.${{ github.run_number }}
-          body: Download FidgetLab.apk on your Android phone and open it to install.
-          files: FidgetLab.apk
+          name: Apps v1.${{ github.run_number }}
+          body: Download FidgetLab.apk or FieldGuide.apk on your Android phone and open it to install.
+          files: |
+            FidgetLab.apk
+            FieldGuide.apk

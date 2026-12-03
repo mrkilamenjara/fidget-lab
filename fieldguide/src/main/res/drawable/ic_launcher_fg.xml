@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- equipment ID tag -->
+    <path android:fillColor="#E8590C" android:pathData="M33,32 h42 a5,5 0 0 1 5,5 v34 a5,5 0 0 1 -5,5 h-42 a5,5 0 0 1 -5,-5 v-34 a5,5 0 0 1 5,-5 z" />
+    <path android:fillColor="#15191D" android:pathData="M71,40 m-3.5,0 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0" />
+    <path android:fillColor="#FFFFFF" android:pathData="M35,40 h22 v7 h-22 z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M35,55 h36 v4 h-36 z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M35,64 h28 v4 h-28 z" />
+</vector>
