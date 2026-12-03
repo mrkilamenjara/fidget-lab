@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#261d38">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Fidget Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, quiet, predictable — a toy that never surprises you in a bad way
+   IDEA: a pocket sensory board: five physical fidgets on one lilac felt panel
+   PICTURE: each toy fills the screen; the toy is the page
+   COLOUR and TYPE: lilac felt ground, plum ink, tangerine accent; Fredoka titles, Atkinson Hyperlegible body
+   LAYOUT: phone app shell — header with settings, one toy, bottom tab bar */
+:root{color-scheme:light dark;--bg:light-dark(#ece8f6,#16121f);--panel:light-dark(#fbfaff,#221c2e);--ink:light-dark(#261d38,#efeaf8);--mut:light-dark(#6b6180,#a79fb8);--acc:light-dark(#ff6a33,#ff8c5c);--sup:light-dark(#6b4fd8,#9b84ff);--line:light-dark(#d9d2ea,#352c45);--sh:light-dark(rgba(60,40,110,.16),rgba(0,0,0,.45))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#ece8f6;--panel:#fbfaff;--ink:#261d38;--mut:#6b6180;--acc:#ff6a33;--sup:#6b4fd8;--line:#d9d2ea;--sh:rgba(60,40,110,.16)}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.app{height:100dvh;max-width:560px;margin:0 auto;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+[data-calm] .view{filter:saturate(.5)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+<style>
+header{display:flex;align-items:center;gap:10px;padding:14px 16px 8px}
+header h1{font:600 26px/1.05 Fredoka,sans-serif;margin:0}
+header p{margin:2px 0 0;color:var(--mut);font-size:14px;line-height:1.3}
+.hd{flex:1}
+.set{display:flex;gap:6px}
+.ib{width:44px;height:44px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel);display:grid;place-items:center;cursor:pointer;color:var(--mut)}
+.ib[aria-pressed=true]{color:var(--sup);border-color:var(--sup)}
+.ib svg{width:22px;height:22px}
+.ib .off{display:none}.ib[aria-pressed=false] .off{display:block}
+</style>
+<header>
+  <div class="hd"><h1>Fidget Lab</h1><p id="hint">Drag a finger across the sheet to pop a whole row.</p></div>
+  <div class="set">
+    <button class="ib" id="sSound" aria-pressed="true" aria-label="Sound" title="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor" stroke="none"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M3 3l18 18"/></svg></button>
+    <button class="ib" id="sHap" aria-pressed="true" aria-label="Vibration" title="Vibration"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="3" width="8" height="18" rx="2"/><path d="M4 8v8M20 8v8"/><path class="off" d="M3 3l18 18"/></svg></button>
+    <button class="ib" id="sCalm" aria-pressed="false" aria-label="Calm mode: softer colours, quieter sounds" title="Calm mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+  </div>
+</header>
+
+<main style="position:relative;overflow:hidden">
+
+<style>
+.view{position:absolute;inset:0;padding:8px 16px 12px;display:flex;flex-direction:column;gap:12px}
+.view[hidden]{display:none}
+.card{background:var(--panel);border-radius:24px;box-shadow:0 10px 30px -12px var(--sh),0 0 0 1px var(--line) inset}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--mut);font-size:14px}
+.num{font:600 20px Fredoka,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.btn{min-height:44px;padding:0 18px;border-radius:14px;border:0;background:var(--sup);color:#fff;font-weight:700;cursor:pointer}
+.btn.q{background:transparent;color:var(--sup);border:1.5px solid var(--line)}
+/* bubble wrap */
+.wrap{flex:1;display:grid;place-items:center;padding:14px;touch-action:none}
+.pg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;width:100%;max-width:min(100%,calc((100dvh - 290px) * .75))}
+.b{aspect-ratio:1;border-radius:50%;border:0;padding:0;cursor:pointer;touch-action:none;
+  background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.95) 0 9%,rgba(255,255,255,.35) 20%,transparent 46%),radial-gradient(circle at 50% 55%,color-mix(in srgb,var(--sup) 14%,transparent),color-mix(in srgb,var(--sup) 38%,transparent) 72%);
+  box-shadow:inset 0 -4px 7px color-mix(in srgb,var(--sup) 30%,transparent),0 3px 6px -2px var(--sh);transition:transform .08s}
+.b.p{transform:scale(.82);background:radial-gradient(circle at 50% 50%,transparent 40%,color-mix(in srgb,var(--sup) 18%,transparent) 70%);box-shadow:inset 0 2px 4px var(--sh)}
+</style>
+<section class="view" id="v-pop" data-hint="Drag a finger across the sheet to pop a whole row.">
+  <div class="card wrap"><div class="pg" id="pg" role="group" aria-label="Bubble wrap"></div></div>
+  <div class="row"><span>Popped all time <span class="num" id="pTotal">0</span></span><button class="btn q" id="pNew">Fresh sheet</button></div>
+</section>
+
+<style>
+#v-click{overflow-y:auto}
+.cg{padding:18px;display:grid;gap:22px}
+.cg h2{font:500 15px Fredoka,sans-serif;color:var(--mut);margin:0 0 10px}
+.tgs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tg{height:44px;border-radius:22px;border:0;background:var(--line);position:relative;cursor:pointer;transition:background .15s}
+.tg::after{content:"";position:absolute;top:4px;left:4px;width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:0 2px 5px var(--sh);transition:left .14s cubic-bezier(.3,1.6,.6,1)}
+.tg[aria-pressed=true]{background:var(--acc)}.tg[aria-pressed=true]::after{left:calc(100% - 40px)}
+.rks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rk{height:78px;border-radius:12px;border:0;background:#2b2236;padding:6px;cursor:pointer;perspective:200px}
+.rk span{display:grid;grid-template-rows:1fr 1fr;height:100%;border-radius:8px;background:linear-gradient(#4a3d5c,#362b45);color:#cfc5e0;font:600 14px Fredoka,sans-serif;transform:rotateX(14deg);transition:transform .1s}
+.rk span b{display:grid;place-items:center}
+.rk[aria-pressed=true] span{transform:rotateX(-14deg);background:linear-gradient(#ff8c5c,#e8572a);color:#fff}
+.keys{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.k{aspect-ratio:1;border-radius:10px;border:0;cursor:pointer;background:var(--panel);box-shadow:0 0 0 1.5px var(--line) inset,0 5px 0 var(--line);font:600 17px Fredoka,sans-serif;transition:transform .05s,box-shadow .05s;touch-action:none}
+.k.on{transform:translateY(4px);box-shadow:0 0 0 1.5px var(--line) inset,0 1px 0 var(--line)}
+.bigw{display:flex;align-items:center;gap:20px}
+.big{width:112px;height:112px;flex:none;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 40% 32%,#ffb08e,var(--acc) 60%,#c9461b);box-shadow:0 10px 0 #a8380f,0 16px 22px -6px var(--sh);transition:transform .06s,box-shadow .06s;touch-action:none}
+.big.on{transform:translateY(8px);box-shadow:0 2px 0 #a8380f,0 4px 8px -4px var(--sh)}
+.sl{width:100%;height:44px;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+.sl::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:repeating-linear-gradient(90deg,var(--mut) 0 2px,transparent 2px calc(5% - .1px)),var(--line)}
+.sl::-moz-range-track{height:10px;border-radius:5px;background:var(--line)}
+.sl::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-12px;border-radius:10px;background:var(--sup);box-shadow:0 3px 8px var(--sh)}
+.sl::-moz-range-thumb{width:34px;height:34px;border:0;border-radius:10px;background:var(--sup)}
+</style>
+<section class="view" id="v-click" data-hint="Switches, keys and a big button. Every one sounds a little different." hidden>
+  <div class="card cg">
+    <div><h2>Toggles</h2><div class="tgs" id="tgs"></div></div>
+    <div><h2>Rocker switches</h2><div class="rks" id="rks"></div></div>
+    <div><h2>Keys</h2><div class="keys" id="keys"></div></div>
+    <div><h2>Notched slider</h2><input class="sl" id="sl" type="range" min="0" max="20" value="10" aria-label="Notched slider"></div>
+    <div class="bigw"><button class="big" id="big" aria-label="Big button"></button><div class="row" style="flex-direction:column;align-items:flex-start;gap:0"><span>Big button presses</span><span class="num" id="bigN" style="font-size:32px">0</span></div></div>
+  </div>
+</section>
+
+<style>
+.spw{flex:1;display:grid;place-items:center;touch-action:none;cursor:grab}
+.spw svg{width:min(100%,calc(100dvh - 300px));height:auto;max-height:100%;overflow:visible}
+</style>
+<section class="view" id="v-spin" data-hint="Flick it. Each click you feel is one notch going past." hidden>
+  <div class="card spw" id="spw">
+    <svg viewBox="-160 -160 320 320" aria-label="Fidget spinner">
+      <defs>
+        <radialGradient id="lob" cx="40%" cy="35%"><stop offset="0" stop-color="#ffb08e"/><stop offset=".65" stop-color="var(--acc)"/><stop offset="1" stop-color="#c9461b"/></radialGradient>
+        <radialGradient id="brg" cx="40%" cy="35%"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#cfc8db"/><stop offset="1" stop-color="#7d738f"/></radialGradient>
+        <g id="lobe"><circle cx="0" cy="-92" r="52" fill="url(#lob)"/><circle cx="0" cy="-92" r="30" fill="url(#brg)"/><circle cx="0" cy="-92" r="13" fill="#3a3048"/></g>
+      </defs>
+      <ellipse cx="0" cy="150" rx="110" ry="8" fill="var(--sh)"/>
+      <g id="rot">
+        <path d="M0-92L80 46L-80 46Z" fill="var(--acc)" stroke="var(--acc)" stroke-width="60" stroke-linejoin="round"/>
+        <use href="#lobe"/><use href="#lobe" transform="rotate(120)"/><use href="#lobe" transform="rotate(240)"/>
+      </g>
+      <circle r="40" fill="url(#brg)"/><circle r="22" fill="var(--sup)"/><circle r="8" cx="-6" cy="-7" fill="rgba(255,255,255,.6)"/>
+    </svg>
+  </div>
+  <div class="row"><span>Speed <span class="num" id="rpm">0</span> rpm</span><span>Best <span class="num" id="best">0</span> rpm</span></div>
+</section>
+
+<style>
+.pond{flex:1;position:relative;overflow:hidden;touch-action:none;background:#123a4a}
+.pond canvas{position:absolute;inset:0;width:100%;height:100%}
+</style>
+<section class="view" id="v-pond" data-hint="Touch the water. Left is low notes, right is high. Nothing you play sounds wrong." hidden>
+  <div class="card pond" id="pond"><canvas id="pc"></canvas></div>
+  <div class="row"><span>Slow, soft, and always in tune.</span><button class="btn q" id="rain">Gentle rain</button></div>
+</section>
+
+<style>
+.sg{flex:1;display:grid;place-items:center;padding:12px}
+.grid{display:grid;gap:4px;width:100%;height:100%}
+.t{border:0;border-radius:8px;cursor:pointer;position:relative;transition:transform .12s,box-shadow .12s}
+.t.fx::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:rgba(0,0,0,.35)}
+.t.sel{transform:scale(.86);box-shadow:0 0 0 3px var(--panel),0 0 0 6px var(--ink);z-index:1}
+.done .t{border-radius:2px;transition:border-radius .4s}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.seg button{min-height:40px;padding:0 12px;border:0;background:transparent;cursor:pointer;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--sup);color:#fff}
+</style>
+<section class="view" id="v-sort" data-hint="Tap two tiles to swap them. Rebuild the smooth gradient. Dotted tiles stay put." hidden>
+  <div class="card sg"><div class="grid" id="grid" role="group" aria-label="Colour gradient puzzle"></div></div>
+  <div class="row"><div class="seg" id="size"><button data-s="4x5" aria-pressed="false">Easy</button><button data-s="5x7" aria-pressed="true">Medium</button><button data-s="6x9" aria-pressed="false">Hard</button></div><span><span class="num" id="moves">0</span> moves</span><button class="btn q" id="sNew" aria-label="New puzzle">New</button></div>
+</section>
+
+</main>
+
+<style>
+nav{display:grid;grid-template-columns:repeat(5,1fr);padding:6px 8px max(8px,env(safe-area-inset-bottom));gap:4px}
+nav a{display:grid;justify-items:center;gap:2px;padding:6px 0;border-radius:14px;color:var(--mut);text-decoration:none;font-size:13px;font-weight:700}
+nav a svg{width:26px;height:26px}
+nav a[aria-current=page]{color:var(--sup);background:color-mix(in srgb,var(--sup) 12%,transparent)}
+</style>
+<nav aria-label="Toys">
+  <a href="#pop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="3.5"/><circle cx="17" cy="7" r="3.5"/><circle cx="7" cy="17" r="3.5"/><circle cx="17" cy="17" r="3.5" fill="currentColor"/></svg>Pop</a>
+  <a href="#click"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="7" width="19" height="10" rx="5"/><circle cx="16.5" cy="12" r="3" fill="currentColor"/></svg>Click</a>
+  <a href="#spin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"/><circle cx="5.5" cy="16.5" r="3"/><circle cx="18.5" cy="16.5" r="3"/><circle cx="12" cy="12.5" r="1.5" fill="currentColor"/></svg>Spin</a>
+  <a href="#pond"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="10" stroke-dasharray="3 3"/></svg>Pond</a>
+  <a href="#sort"><svg viewBox="0 0 24 24" stroke="none" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2" opacity=".7"/><rect x="3" y="13" width="8" height="8" rx="2" opacity=".5"/><rect x="13" y="13" width="8" height="8" rx="2" opacity=".3"/></svg>Sort</a>
+</nav>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s), R=document.documentElement;
+const store={get(k,d){try{const v=localStorage.getItem('fl.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('fl.'+k,JSON.stringify(v))}catch(e){}}};
+const S={sound:store.get('sound',true),hap:store.get('hap',true),calm:store.get('calm',false)};
+
+/* ---------- sound + haptics ---------- */
+let ac,master,nbuf;
+function A(){
+  if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.connect(ac.destination);
+    nbuf=ac.createBuffer(1,ac.sampleRate*.3,ac.sampleRate);const d=nbuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}catch(e){return null}}
+  if(ac.state==='suspended')ac.resume().catch(()=>{});
+  master.gain.value=S.calm?.35:.7;return ac}
+function env(g,t,vol,dur){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+dur)}
+function tone(f,dur,type,vol,f2,gt){if(!S.sound)return;const a=A();if(!a)return;const t=a.currentTime,o=a.createOscillator(),g=a.createGain();
+  o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+(gt||dur*.6));env(g,t,vol,dur);o.connect(g).connect(master);o.start(t);o.stop(t+dur+.03)}
+function noise(dur,freq,q,vol){if(!S.sound)return;const a=A();if(!a)return;const t=a.currentTime,s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();
+  s.buffer=nbuf;f.type='bandpass';f.frequency.value=freq;f.Q.value=q;env(g,t,vol,dur);s.connect(f).connect(g).connect(master);s.start(t,Math.random()*.2);s.stop(t+dur+.03)}
+const sfx={
+  pop(){noise(.06,1300+Math.random()*1100,1.4,.6);tone(520+Math.random()*260,.05,'sine',.15,170)},
+  click(hi){noise(.018,hi?4600:3000,4,.4);tone(hi?1900:1300,.018,'square',.05)},
+  tick(){noise(.012,5200,6,.3)},
+  key(f){noise(.025,3200,3,.35);tone(f,.04,'triangle',.1)},
+  up(){noise(.015,2400,3,.15)},
+  thunk(){tone(150,.14,'sine',.5,65);noise(.04,800,2,.35)},
+  clack(){noise(.03,2000,3,.25)},
+  drop(f){tone(f*.55,1.4,'sine',.22,f,.05);tone(f*2,.5,'sine',.03)},
+  chime(){[0,4,7,12,16].forEach((s,i)=>setTimeout(()=>tone(523*2**(s/12),.9,'sine',.16),i*120))}
+};
+let lastH=0;
+function hap(ms){if(!S.hap)return;const n=performance.now();if(n-lastH<35)return;lastH=n;try{navigator.vibrate&&navigator.vibrate(S.calm?Math.max(3,ms>>1):ms)}catch(e){}}
+
+/* ---------- settings ---------- */
+function paintSettings(){$('#sSound').setAttribute('aria-pressed',S.sound);$('#sHap').setAttribute('aria-pressed',S.hap);$('#sCalm').setAttribute('aria-pressed',S.calm);
+  if(S.calm)R.dataset.calm='';else delete R.dataset.calm;if(master)master.gain.value=S.calm?.35:.7}
+[['#sSound','sound'],['#sHap','hap'],['#sCalm','calm']].forEach(([id,k])=>$(id).addEventListener('click',()=>{S[k]=!S[k];store.set(k,S[k]);paintSettings();sfx.click(S[k]);hap(10)}));
+paintSettings();
+
+/* ---------- tabs ---------- */
+const tabs=['pop','click','spin','pond','sort'];let cur='';
+function show(){const h=location.hash.slice(1);const t=tabs.includes(h)?h:store.get('tab','pop');if(t===cur)return;cur=t;store.set('tab',t);
+  tabs.forEach(n=>{$('#v-'+n).hidden=n!==t;document.querySelector(`nav a[href="#${n}"]`).toggleAttribute('aria-current',n===t);if(n===t)document.querySelector(`nav a[href="#${n}"]`).setAttribute('aria-current','page')});
+  $('#hint').textContent=$('#v-'+t).dataset.hint;if(t==='pond')sizePond();if(t==='sort')fitGrid()}
+addEventListener('hashchange',show);
+
+/* ---------- POP ---------- */
+const pg=$('#pg');let total=store.get('pops',0),left=0;$('#pTotal').textContent=total;
+function sheet(){pg.innerHTML=Array.from({length:48},()=>'<button class="b" aria-label="Bubble"></button>').join('');left=48}
+function pop(el){if(!el||!el.classList||!el.classList.contains('b')||el.classList.contains('p'))return;el.classList.add('p');el.setAttribute('aria-label','Popped');
+  sfx.pop();hap(14);total++;left--;$('#pTotal').textContent=total;store.set('pops',total);if(!left)setTimeout(()=>{sheet();sfx.clack()},800)}
+let pdown=false;
+pg.addEventListener('pointerdown',e=>{pdown=true;A();pop(document.elementFromPoint(e.clientX,e.clientY))});
+addEventListener('pointermove',e=>{if(pdown&&cur==='pop')pop(document.elementFromPoint(e.clientX,e.clientY))});
+addEventListener('pointerup',()=>pdown=false);addEventListener('pointercancel',()=>pdown=false);
+pg.addEventListener('click',e=>{if(e.detail===0)pop(e.target)});
+$('#pNew').addEventListener('click',()=>{sheet();sfx.clack();hap(8)});
+sheet();
+
+/* ---------- CLICK ---------- */
+$('#tgs').innerHTML=[0,1,2,3].map(i=>`<button class="tg" aria-pressed="${i%2==1}" aria-label="Toggle ${i+1}"></button>`).join('');
+$('#rks').innerHTML=[0,1,2].map(i=>`<button class="rk" aria-pressed="false" aria-label="Rocker ${i+1}"><span><b>I</b><b>O</b></span></button>`).join('');
+const keyNotes=[392,440,494,523,587,659];
+$('#keys').innerHTML=['A','S','D','J','K','L'].map((k,i)=>`<button class="k" data-i="${i}">${k}</button>`).join('');
+document.querySelectorAll('.tg,.rk').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);
+  if(b.classList.contains('rk')){sfx.thunk();hap(22)}else{sfx.click(on);hap(10)}}));
+document.querySelectorAll('.k').forEach(k=>{
+  const dn=()=>{if(k.classList.contains('on'))return;k.classList.add('on');sfx.key(keyNotes[k.dataset.i]);hap(8)};
+  const upf=()=>{if(!k.classList.contains('on'))return;k.classList.remove('on');sfx.up()};
+  k.addEventListener('pointerdown',dn);k.addEventListener('pointerup',upf);k.addEventListener('pointerleave',upf);k.addEventListener('pointercancel',upf);
+  k.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();dn()}});k.addEventListener('keyup',upf)});
+const big=$('#big');let bigN=store.get('big',0);$('#bigN').textContent=bigN;
+const bdn=()=>{if(big.classList.contains('on'))return;big.classList.add('on');sfx.thunk();hap(30);bigN++;$('#bigN').textContent=bigN;store.set('big',bigN)};
+const bup=()=>{if(!big.classList.contains('on'))return;big.classList.remove('on');sfx.clack();hap(6)};
+big.addEventListener('pointerdown',bdn);big.addEventListener('pointerup',bup);big.addEventListener('pointerleave',bup);big.addEventListener('pointercancel',bup);
+big.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();bdn()}});big.addEventListener('keyup',bup);
+let slv=10;$('#sl').addEventListener('input',e=>{const v=+e.target.value;if(v!==slv){slv=v;sfx.tick();hap(5)}});
+
+/* ---------- SPIN ---------- */
+const spw=$('#spw'),rot=$('#rot');let ang=0,vel=0,drag=false,lastA=0,lastT=0,lastNotch=0,best=store.get('best',0),lastTickT=0;$('#best').textContent=best;
+function aAt(e){const r=spw.querySelector('svg').getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))}
+spw.addEventListener('pointerdown',e=>{A();drag=true;spw.setPointerCapture(e.pointerId);lastA=aAt(e);lastT=performance.now();vel*=.3});
+spw.addEventListener('pointermove',e=>{if(!drag)return;const a=aAt(e),n=performance.now();let d=a-lastA;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;
+  const dt=Math.max(.008,(n-lastT)/1000);ang+=d;vel=vel*.4+(d/dt)*.6;lastA=a;lastT=n});
+const rel=()=>{if(!drag)return;drag=false;if(performance.now()-lastT>90)vel=0;vel=Math.max(-90,Math.min(90,vel))};
+spw.addEventListener('pointerup',rel);spw.addEventListener('pointercancel',rel);
+let prevF=performance.now();
+function spinLoop(n){const dt=Math.min(.05,(n-prevF)/1000);prevF=n;
+  if(cur==='spin'){if(!drag){ang+=vel*dt;vel*=Math.exp(-.28*dt);if(Math.abs(vel)<.05)vel=0}
+    rot.setAttribute('transform',`rotate(${ang*180/Math.PI})`);
+    const notch=Math.floor(ang/(Math.PI/6));if(notch!==lastNotch){lastNotch=notch;if(n-lastTickT>28){lastTickT=n;sfx.tick();hap(4)}}
+    const rpm=Math.round(Math.abs(vel)*60/(2*Math.PI));$('#rpm').textContent=rpm;if(rpm>best&&!drag){best=rpm;$('#best').textContent=best;store.set('best',best)}}
+  if(cur==='pond')drawPond(n);
+  requestAnimationFrame(spinLoop)}
+requestAnimationFrame(spinLoop);
+
+/* ---------- POND ---------- */
+const pond=$('#pond'),pc=$('#pc'),cx=pc.getContext('2d');let PW=0,PH=0,rip=[],lastDrop=0,raining=false;
+const scale=[0,2,4,7,9,12,14,16,19,21,24];
+function sizePond(){const r=pond.getBoundingClientRect(),d=devicePixelRatio||1;PW=r.width;PH=r.height;pc.width=PW*d;pc.height=PH*d;cx.setTransform(d,0,0,d,0,0)}
+const pro=new ResizeObserver(()=>{if(cur==='pond')sizePond()});pro.observe(pond);
+function drop(x,y,quiet){const i=Math.min(scale.length-1,Math.floor(x/PW*scale.length));const f=196*2**(scale[i]/12);
+  rip.push({x,y,t:0,h:190+i*9});if(rip.length>60)rip.shift();if(!quiet||Math.random()<.6)sfx.drop(f);hap(quiet?0:12)}
+pond.addEventListener('pointerdown',e=>{A();pond.setPointerCapture(e.pointerId);const r=pond.getBoundingClientRect();lastDrop=performance.now();drop(e.clientX-r.left,e.clientY-r.top)});
+pond.addEventListener('pointermove',e=>{if(!e.buttons&&e.pointerType==='mouse')return;if(!pond.hasPointerCapture(e.pointerId))return;const n=performance.now();if(n-lastDrop<160)return;lastDrop=n;const r=pond.getBoundingClientRect();drop(e.clientX-r.left,e.clientY-r.top)});
+$('#rain').addEventListener('click',()=>{raining=!raining;$('#rain').textContent=raining?'Stop rain':'Gentle rain';A()});
+let nextRain=0;
+function drawPond(n){if(!PW)sizePond();
+  if(raining&&n>nextRain){nextRain=n+700+Math.random()*1300;drop(Math.random()*PW,Math.random()*PH,true)}
+  const g=cx.createLinearGradient(0,0,0,PH);g.addColorStop(0,'#0f3346');g.addColorStop(1,'#1d5a63');cx.fillStyle=g;cx.fillRect(0,0,PW,PH);
+  for(const r of rip){r.t+=1/60;for(let k=0;k<3;k++){const tt=r.t-k*.22;if(tt<=0)continue;const rad=tt*90,al=Math.max(0,.55-tt*.2)*(1-k*.25);if(al<=0)continue;
+    cx.beginPath();cx.arc(r.x,r.y,rad,0,Math.PI*2);cx.strokeStyle=`hsla(${r.h},80%,80%,${al})`;cx.lineWidth=2.2-k*.5;cx.stroke()}}
+  rip=rip.filter(r=>r.t<3.4)}
+
+/* ---------- SORT ---------- */
+const pals=[['#ff6a33','#6b4fd8','#ffe066','#1fb5a8'],['#f72585','#4cc9f0','#ffd166','#06d6a0'],['#e76f51','#264653','#e9c46a','#2a9d8f'],['#ff99c8','#7aa7ff','#fcf6bd','#5ee6d0'],['#5f0f40','#fb8b24','#0f4c5c','#e9d8a6'],['#3a0ca3','#f15bb5','#00bbf9','#fee440']];
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),lerp=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+let C=5,Rw=7,tiles=[],sel=-1,moves=0,solved=false,size=store.get('size','5x7');
+function newPuzzle(){[C,Rw]=size.split('x').map(Number);const p=pals[Math.floor(Math.random()*pals.length)].map(hx);tiles=[];
+  for(let y=0;y<Rw;y++)for(let x=0;x<C;x++){const c=lerp(lerp(p[0],p[1],x/(C-1)),lerp(p[2],p[3],x/(C-1)),y/(Rw-1)).map(Math.round);
+    const fx=(x===0||x===C-1)&&(y===0||y===Rw-1)||(y===0||y===Rw-1)&&x===(C>>1)||(x===0||x===C-1)&&y===(Rw>>1);tiles.push({c,home:tiles.length,fx})}
+  const free=tiles.map((t,i)=>t.fx?-1:i).filter(i=>i>=0);
+  for(let i=free.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[tiles[free[i]],tiles[free[j]]]=[tiles[free[j]],tiles[free[i]]]}
+  sel=-1;moves=0;solved=false;$('#moves').textContent=0;$('#grid').classList.remove('done');renderGrid();
+  document.querySelectorAll('#size button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===size))}
+function fitGrid(){const g=$('#grid'),box=g.parentElement.getBoundingClientRect(),pad=24,w=box.width-pad,h=box.height-pad;const cell=Math.min(w/C,h/Rw);
+  g.style.width=cell*C+'px';g.style.height=cell*Rw+'px';g.style.gridTemplateColumns=`repeat(${C},1fr)`;g.style.gridTemplateRows=`repeat(${Rw},1fr)`}
+function renderGrid(){$('#grid').innerHTML=tiles.map((t,i)=>`<button class="t${t.fx?' fx':''}${i===sel?' sel':''}" data-i="${i}" style="background:rgb(${t.c.join(',')})" aria-label="Tile ${i+1}${t.fx?', fixed':''}"></button>`).join('');fitGrid()}
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.t');if(!b||solved)return;const i=+b.dataset.i;if(tiles[i].fx){sfx.clack();hap(25);return}
+  if(sel<0){sel=i;sfx.click(true);hap(6)}else if(sel===i){sel=-1;sfx.click(false)}else{[tiles[sel],tiles[i]]=[tiles[i],tiles[sel]];sel=-1;moves++;$('#moves').textContent=moves;sfx.key(330+Math.random()*80);hap(12);
+    if(tiles.every((t,k)=>t.home===k)){solved=true;setTimeout(()=>{$('#grid').classList.add('done');sfx.chime();hap(40)},150)}}
+  renderGrid()});
+new ResizeObserver(()=>{if(cur==='sort')fitGrid()}).observe($('#grid').parentElement);
+$('#sNew').addEventListener('click',newPuzzle);
+$('#size').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;size=b.dataset.s;store.set('size',size);newPuzzle()});
+newPuzzle();
+
+show();
+}
+</script>
+</body>
+</html>
