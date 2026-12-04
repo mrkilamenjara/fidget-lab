@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#7a2e45">
+<title>Soft Landing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, on your side, never preachy; a friend who sits with you first, then helps you think
+   IDEA: a soft landing — a fall caught by something gentle; screens are cushions you move through
+   PICTURE: one step at a time, big words, a slow glowing orb, a jar of kind words
+   COLOUR and TYPE: blush ground, deep rose ink and fields, peach glow; Quicksand titles, Atkinson Hyperlegible body
+   LAYOUT: phone app — header, one step per card, bottom tabs */
+:root{color-scheme:light dark;--bg:light-dark(#fbf0ee,#1c1316);--card:light-dark(#fff,#291c21);--ink:light-dark(#3a2230,#f3e6e8);--mut:light-dark(#7d6370,#bba3ab);--rose:light-dark(#a8395a,#f08aa5);--deep:light-dark(#7a2e45,#3d1f2a);--glow:light-dark(#ffb38a,#ffb38a);--line:light-dark(#efdcdc,#3a2a30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#fbf0ee;--card:#fff;--ink:#3a2230;--mut:#7d6370;--rose:#a8395a;--deep:#7a2e45;--glow:#ffb38a;--line:#efdcdc}@media(prefers-color-scheme:dark){:root{--bg:#1c1316;--card:#291c21;--ink:#f3e6e8;--mut:#bba3ab;--rose:#f08aa5;--deep:#3d1f2a;--glow:#ffb38a;--line:#3a2a30}}}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",Roboto,system-ui,sans-serif;overflow:hidden}
+h1,h2,.big{font-family:Quicksand,"Atkinson Hyperlegible",sans-serif;font-weight:700}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+.app{height:100dvh;max-width:560px;margin:0 auto;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<style>
+header{display:flex;align-items:center;gap:10px;padding:14px 18px 6px}
+header h1{flex:1;margin:0;font-size:27px;line-height:1.05;color:var(--rose)}
+.hb{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:700;color:var(--mut)}
+</style>
+<header><h1>Soft Landing</h1><button class="hb" id="helpBtn" aria-label="About and help">?</button></header>
+
+<main style="position:relative;overflow:hidden">
+<style>
+.view{position:absolute;inset:0;overflow-y:auto;padding:6px 18px 22px;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border-radius:24px;padding:18px;box-shadow:0 0 0 1px var(--line) inset;display:grid;gap:14px}
+.card h2{margin:0;font-size:23px;line-height:1.2}
+.lead{margin:0;color:var(--mut)}
+.step{font-size:14px;font-weight:700;color:var(--rose);margin:0 0 -8px}
+.btn{min-height:52px;width:100%;border:0;border-radius:16px;background:var(--rose);color:#fff;font-weight:700;font-size:18px;cursor:pointer}
+@supports (color:light-dark(#000,#fff)){.btn{color:light-dark(#fff,#1c1316)}}
+.btn.q{background:transparent;color:var(--rose);box-shadow:0 0 0 1.5px var(--line) inset}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts{display:grid;gap:8px}
+.opt{min-height:52px;text-align:left;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-weight:600}
+.opt[aria-pressed=true]{border-color:var(--rose);background:color-mix(in srgb,var(--rose) 12%,transparent)}
+.rate .val{font:700 52px/1 Quicksand,sans-serif;color:var(--rose);text-align:center}
+.rate .val small{font-size:18px;color:var(--mut)}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}
+input[type=range]{width:100%;height:44px;accent-color:var(--rose)}
+textarea,.inp{width:100%;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);padding:12px 14px;font-size:17px}
+textarea{min-height:96px;resize:vertical}
+label.f{display:grid;gap:6px;font-weight:700}
+.alts{display:flex;flex-wrap:wrap;gap:8px}
+.alt{padding:9px 13px;border-radius:999px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-size:15px;text-align:left}
+.alt[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:var(--card)}
+.orbw{display:grid;place-items:center;height:240px;position:relative}
+.orb{width:190px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 42% 38%,#fff3ea,var(--glow) 55%,color-mix(in srgb,var(--glow) 40%,var(--rose)));transform:scale(.6);box-shadow:0 0 60px 10px color-mix(in srgb,var(--glow) 45%,transparent)}
+.orbw b{position:absolute;font:700 22px Quicksand,sans-serif;color:var(--deep)}
+.kind{background:var(--deep);color:#fff;border-radius:24px;padding:24px 20px;font:700 23px/1.4 Quicksand,sans-serif;text-align:center}
+</style>
+<section class="view" id="v-now">
+  <div class="card" id="s1">
+    <p class="step">Step 1 of 4</p>
+    <h2>That hurt. Let's slow it down.</h2>
+    <p class="lead">What set it off?</p>
+    <div class="opts" id="cats"></div>
+    <div class="rate"><label for="b1"><b>How much does it hurt right now?</b></label><div class="val" id="b1v">7<small> / 10</small></div><input id="b1" type="range" min="0" max="10" value="7"><div class="ends"><span>0 fine</span><span>10 unbearable</span></div></div>
+    <button class="btn" id="to2">Next</button>
+  </div>
+  <div class="card" id="s2" hidden>
+    <p class="step">Step 2 of 4</p>
+    <h2>First, your body.</h2>
+    <p class="lead">This feeling is loud and fast. A minute of slow breathing turns the volume down so you can think.</p>
+    <div class="orbw"><div class="orb" id="orb"></div><b id="bt">Ready</b></div>
+    <p class="lead" id="bleft" style="text-align:center;margin-top:-8px"></p>
+    <div class="row2"><button class="btn q" id="skip2">Skip</button><button class="btn" id="to3" disabled style="opacity:.45">Next</button></div>
+  </div>
+  <div class="card" id="s3" hidden>
+    <p class="step">Step 3 of 4</p>
+    <h2>Check the story.</h2>
+    <label class="f">What is your brain telling you this means?<textarea id="story" placeholder="They're mad at me. Everyone's sick of me…"></textarea></label>
+    <label class="f">What actually happened? Just what a camera would see.<textarea id="facts" placeholder="They haven't replied for 3 hours."></textarea></label>
+    <div><b>What else could explain it?</b> <span class="lead">Tap any that might be true.</span><div class="alts" id="alts" style="margin-top:8px"></div></div>
+    <label class="f">What would you tell a friend in this spot?<textarea id="friend" placeholder="…"></textarea></label>
+    <p class="lead" style="font-size:14px">What you type here isn't saved.</p>
+    <button class="btn" id="to4">Next</button>
+  </div>
+  <div class="card" id="s4" hidden>
+    <p class="step">Step 4 of 4</p>
+    <div class="kind" id="kw"></div>
+    <div class="rate"><label for="b2"><b>How much does it hurt now?</b></label><div class="val" id="b2v">7<small> / 10</small></div><input id="b2" type="range" min="0" max="10" value="7"><div class="ends"><span>0 fine</span><span>10 unbearable</span></div></div>
+    <button class="btn" id="fin">Save and finish</button>
+  </div>
+  <div class="card" id="s5" hidden>
+    <h2 id="endT"></h2><p class="lead" id="endP"></p>
+    <div class="row2"><a class="btn q" href="#hold" style="display:grid;place-items:center;text-decoration:none">Hold a message</a><a class="btn q" href="#jar" style="display:grid;place-items:center;text-decoration:none">Kind words</a></div>
+    <button class="btn" id="restart">Start over</button>
+  </div>
+</section>
+
+<style>
+.held{display:grid;gap:10px}
+.hm{background:var(--card);border-radius:20px;padding:14px 16px;box-shadow:0 0 0 1px var(--line) inset;display:grid;gap:8px}
+.hm .to{font-size:14px;font-weight:700;color:var(--mut)}
+.hm p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.hm .lock{display:flex;align-items:center;gap:10px;color:var(--mut);font-weight:700}
+.hm .lock b{font:700 20px Quicksand,sans-serif;color:var(--rose);font-variant-numeric:tabular-nums}
+.blur{filter:blur(5px);user-select:none}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts button{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-weight:700;color:var(--rose)}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.chip{min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-weight:700}
+.chip[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:var(--card)}
+</style>
+<section class="view" id="v-hold" hidden>
+  <div class="card">
+    <h2>Hold that message</h2>
+    <p class="lead">Want to fire off a reply, an apology or a goodbye? Write it here instead. It stays locked for a while, then you decide. Nothing is ever sent from this app.</p>
+    <input class="inp" id="hTo" placeholder="Who it's for (optional)" autocomplete="off">
+    <textarea id="hMsg" placeholder="Say everything you want to say…"></textarea>
+    <div><b>Lock it for</b><div class="chips" id="hFor" style="margin-top:8px"><button class="chip" data-m="20" aria-pressed="true">20 min</button><button class="chip" data-m="60" aria-pressed="false">1 hour</button><button class="chip" data-m="480" aria-pressed="false">8 hours</button></div></div>
+    <button class="btn" id="hSave">Lock it away</button>
+  </div>
+  <div class="held" id="heldList"></div>
+</section>
+
+<style>
+.jar{display:grid;gap:12px}
+.kw2{min-height:180px;display:grid;place-items:center;text-align:center;background:var(--deep);color:#fff;border-radius:24px;padding:24px 20px;font:700 23px/1.4 Quicksand,sans-serif;transition:opacity .3s}
+.kw2 small{display:block;font:600 15px "Atkinson Hyperlegible",sans-serif;opacity:.75;margin-top:10px}
+.wl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.wl li{display:flex;gap:8px;align-items:flex-start;background:var(--card);border-radius:16px;padding:10px 6px 10px 14px;box-shadow:0 0 0 1px var(--line) inset}
+.wl p{flex:1;margin:0;overflow-wrap:anywhere}
+.wl small{display:block;color:var(--mut);font-size:13px;font-weight:700}
+.x{width:44px;height:44px;flex:none;border:0;background:none;color:var(--mut);cursor:pointer}
+</style>
+<section class="view" id="v-jar" hidden>
+  <div class="kw2" id="jarShow" aria-live="polite"></div>
+  <button class="btn q" id="jarNext">Another one</button>
+  <div class="card">
+    <h2>Add to your jar</h2>
+    <p class="lead">Save kind things people have said, times things went fine, and reminders from your calmer self. Future you will need them.</p>
+    <textarea id="jText" placeholder="“You were so helpful today.” — Sam"></textarea>
+    <select class="inp" id="jKind"><option value="said">Someone said it</option><option value="win">Something that went well</option><option value="me">A note to myself</option></select>
+    <button class="btn" id="jAdd">Add</button>
+  </div>
+  <ul class="wl" id="jarList"></ul>
+</section>
+
+<style>
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat div{background:var(--card);border-radius:18px;padding:12px;box-shadow:0 0 0 1px var(--line) inset}
+.stat b{display:block;font:700 30px/1.1 Quicksand,sans-serif;color:var(--rose)}
+.stat small{color:var(--mut);font-size:14px}
+.bars{display:grid;gap:10px}
+.bar small{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;font-weight:700}
+.bar div{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--rose);border-radius:6px}
+.lnk{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;min-height:44px}
+</style>
+<section class="view" id="v-patterns" hidden>
+  <div class="stat"><div><b id="pN">0</b><small>times you slowed it down</small></div><div><b id="pB">–</b><small>average hurt before</small></div><div><b id="pA">–</b><small>average after</small></div></div>
+  <div class="card"><h2>What sets it off most</h2><div class="bars" id="pBars"></div><p class="lead" id="pEmpty">After you use “Right now” a few times, your common triggers show up here. Knowing them makes the next one less of a surprise.</p></div>
+  <div id="pClr" style="text-align:center"></div>
+</section>
+
+<style>
+.help{position:absolute;inset:0;z-index:5;background:var(--bg);overflow-y:auto;padding:6px 18px 24px;display:grid;gap:14px;align-content:start}
+.help a{color:var(--rose);font-weight:700}
+.crisis{background:var(--rose);color:#fff;border-radius:20px;padding:14px 16px}
+@supports (color:light-dark(#000,#fff)){.crisis{color:light-dark(#fff,#1c1316)}}
+</style>
+<section class="help" id="help" hidden>
+  <div class="card"><h2>What this is for</h2><p style="margin:0">Rejection sensitivity is a sudden, intense hurt when you feel rejected, criticized or left out, even when you're not sure it really happened. It's often talked about alongside ADHD. It isn't an official diagnosis, but the pain is real.</p><p style="margin:0">The feeling usually peaks fast and fades. The hard part is what we do during the peak. Soft Landing helps you pause, calm your body, check the story and hold off on messages you might regret.</p></div>
+  <div class="card"><h2>More support</h2><p style="margin:0">If this happens a lot or gets in the way of your life, it's worth bringing up with a doctor or therapist. Skills from CBT and DBT, and ADHD treatment when ADHD is part of the picture, help many people.</p></div>
+  <div class="crisis"><b>If you're thinking about hurting yourself</b>, call or text <b>988</b> (US Suicide &amp; Crisis Lifeline), or your local emergency number.</div>
+  <p class="lead">A self-help tool, not treatment or a diagnosis. Everything you enter stays on this phone.</p>
+  <button class="btn q" id="helpClose">Close</button>
+</section>
+</main>
+
+<style>
+nav{display:grid;grid-template-columns:repeat(4,1fr);padding:6px 8px max(8px,env(safe-area-inset-bottom));gap:4px}
+nav a{display:grid;justify-items:center;gap:2px;padding:6px 0;border-radius:16px;color:var(--mut);text-decoration:none;font-size:13px;font-weight:700}
+nav a svg{width:26px;height:26px}
+nav a[aria-current=page]{color:var(--rose);background:color-mix(in srgb,var(--rose) 12%,transparent)}
+</style>
+<nav aria-label="Sections">
+  <a href="#now"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>Right now</a>
+  <a href="#hold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Hold msg</a>
+  <a href="#jar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 3h8v3l2 2.5V19a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V8.5L8 6z"/><path d="M12 16.5s-3-1.8-3-4a1.7 1.7 0 0 1 3-1 1.7 1.7 0 0 1 3 1c0 2.2-3 4-3 4z" fill="currentColor" stroke="none"/></svg>Kind words</a>
+  <a href="#patterns"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V5M16 20v-7M22 20H2"/></svg>Patterns</a>
+</nav>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('sl.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('sl.'+k,JSON.stringify(v))}catch(e){}}};
+let log=store.get('log',[]),held=store.get('held',[]),jar=store.get('jar',null);
+if(!jar){jar=[{id:'s1',k:'me',x:'A feeling this big usually passes faster than it feels like it will.'},{id:'s2',k:'me',x:'I don\'t have to decide what this means tonight.'},{id:'s3',k:'me',x:'One moment doesn\'t decide whether I\'m liked.'}];store.set('jar',jar)}
+
+/* tabs */
+const tabs=['now','hold','jar','patterns'];let cur='';
+function show(){const h=location.hash.slice(1),t=tabs.includes(h)?h:'now';if(t===cur)return;cur=t;
+  tabs.forEach(n=>{$('#v-'+n).hidden=n!==t;const a=document.querySelector(`nav a[href="#${n}"]`);if(n===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(t==='hold')renderHeld();if(t==='jar'){renderJar();jarNext()}if(t==='patterns')renderPat()}
+addEventListener('hashchange',show);
+$('#helpBtn').addEventListener('click',()=>{$('#help').hidden=false;$('#help').scrollTop=0});
+$('#helpClose').addEventListener('click',()=>$('#help').hidden=true);
+
+/* ---- right now ---- */
+const CATS={
+ noreply:['No reply, or left on read',['They\'re busy or at work.','They read it and meant to reply later.','They\'re dealing with their own stuff.','They\'re just not a big texter.','They need time to think about their answer.']],
+ crit:['Criticism or feedback',['It\'s about this one thing, not all of me.','They want this to go well.','They may have said it more bluntly than they meant.','Feedback means they think I can do it.']],
+ left:['Left out or not invited',['It may have been small or last-minute.','They may have thought I was busy.','It might not have been planned at all.','One plan isn\'t the whole friendship.']],
+ tone:['Someone seemed annoyed or cold',['They might be tired, hungry or stressed.','Their mood may have nothing to do with me.','Tone is hard to read, especially in text.']],
+ mistake:['I messed something up',['Everyone makes mistakes.','People usually forget them faster than I do.','One mistake isn\'t who I am.','I can fix or apologize later, calmly.']],
+ other:['Something else',['It might not mean what it feels like it means.','I may be missing information.','How I feel isn\'t proof of what they think.']]};
+let cat='',before=7;
+$('#cats').innerHTML=Object.entries(CATS).map(([k,v])=>`<button class="opt" data-c="${k}" aria-pressed="false">${esc(v[0])}</button>`).join('');
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;cat=b.dataset.c;$('#cats').querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',o===b))});
+const bindRate=(i,v)=>{const f=()=>$(v).innerHTML=`${$(i).value}<small> / 10</small>`;$(i).addEventListener('input',f);f()};
+bindRate('#b1','#b1v');bindRate('#b2','#b2v');
+const steps=['s1','s2','s3','s4','s5'];
+function go(s){steps.forEach(n=>$('#'+n).hidden=n!==s);$('#v-now').scrollTop=0}
+$('#to2').addEventListener('click',()=>{if(!cat)cat='other';before=+$('#b1').value;go('s2');breathe()});
+let bTimer=null,bEnd=0,bOn=false;
+function breathe(){const orb=$('#orb'),total=60;bEnd=Date.now()+total*1000;bOn=true;$('#to3').disabled=true;$('#to3').style.opacity=.45;
+  const cyc=i=>{if(!bOn)return;const left=Math.ceil((bEnd-Date.now())/1000);
+    if(left<=0){bOn=false;$('#bt').textContent='Nice.';$('#bleft').textContent='';orb.style.transition='transform 2s ease';orb.style.transform='scale(.75)';$('#to3').disabled=false;$('#to3').style.opacity=1;return}
+    $('#bleft').textContent=`${left} seconds left`;
+    const inh=i%2===0,d=inh?4:6;$('#bt').textContent=inh?'Breathe in':'Breathe out';orb.style.transition=`transform ${d}s ease-in-out`;orb.style.transform=inh?'scale(1)':'scale(.6)';
+    bTimer=setTimeout(()=>cyc(i+1),d*1000)};
+  cyc(0)}
+function stopB(){bOn=false;clearTimeout(bTimer)}
+$('#skip2').addEventListener('click',()=>{stopB();toStory()});
+$('#to3').addEventListener('click',()=>{stopB();toStory()});
+function toStory(){$('#alts').innerHTML=CATS[cat][1].map(a=>`<button class="alt" aria-pressed="false">${esc(a)}</button>`).join('');go('s3')}
+$('#alts').addEventListener('click',e=>{const b=e.target.closest('.alt');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')});
+const kinds=['This hurts a lot, and it makes sense that it hurts.','A feeling this big can still pass. It usually passes faster than it feels like it will.','I don\'t have to decide what this means tonight.','One moment doesn\'t decide whether I\'m liked.','I\'m allowed to take up space, even when I get things wrong.','I\'d be gentle with a friend feeling this. I can be gentle with me.'];
+$('#to4').addEventListener('click',()=>{$('#kw').textContent=kinds[Math.floor(Math.random()*kinds.length)];$('#b2').value=$('#b1').value;$('#b2').dispatchEvent(new Event('input'));go('s4')});
+$('#fin').addEventListener('click',()=>{const after=+$('#b2').value;log.push({t:Date.now(),c:cat,b:before,a:after});store.set('log',log);
+  const d=before-after;$('#endT').textContent=d>0?`From ${before} down to ${after}.`:`Still ${after}. That's okay.`;
+  $('#endP').textContent=d>0?'You felt it and you didn\'t let it drive. That\'s the whole skill.':'Some hurts take longer to settle. Be gentle with yourself, and wait before you act on it.';
+  ['#story','#facts','#friend'].forEach(id=>$(id).value='');go('s5')});
+$('#restart').addEventListener('click',()=>{cat='';$('#cats').querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',false));go('s1')});
+
+/* ---- hold a message ---- */
+let hMin=20;
+$('#hFor').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;hMin=+b.dataset.m;$('#hFor').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b))});
+$('#hSave').addEventListener('click',()=>{const x=$('#hMsg').value.trim();if(!x){$('#hMsg').focus();return}
+  held.push({id:String(Date.now()),to:$('#hTo').value.trim(),x,until:Date.now()+hMin*60000});store.set('held',held);$('#hMsg').value='';$('#hTo').value='';renderHeld()});
+const fmtLeft=ms=>{const s=Math.ceil(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return h?`${h}h ${String(m).padStart(2,'0')}m`:`${m}:${String(r).padStart(2,'0')}`};
+function renderHeld(){const now=Date.now();
+  $('#heldList').innerHTML=held.slice().reverse().map(h=>{const locked=h.until>now;
+    return `<div class="hm" data-id="${h.id}"><span class="to">${h.to?'To '+esc(h.to):'Held message'}</span>`+
+    (locked?`<p class="blur" aria-hidden="true">${esc(h.x)}</p><div class="lock">Unlocks in <b data-until="${h.until}">${fmtLeft(h.until-now)}</b></div><div class="acts"><button data-act="del">Delete it now</button></div>`
+    :`<p>${esc(h.x)}</p><p class="lead">Read it again. Does it still say what you want, now that you're calmer?</p><div class="acts"><button data-act="copy">Copy</button><button data-act="edit">Rewrite</button><button data-act="del">Delete</button></div>`)+`</div>`}).join('')}
+setInterval(()=>{if(cur!=='hold')return;let reRender=false;document.querySelectorAll('[data-until]').forEach(b=>{const l=+b.dataset.until-Date.now();if(l<=0)reRender=true;else b.textContent=fmtLeft(l)});if(reRender)renderHeld()},1000);
+function copyText(t,btn){const done=()=>{btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy',1500)};
+  const fb=()=>{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity=0;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){btn.textContent='Select and copy it'}ta.remove()};
+  try{navigator.clipboard.writeText(t).then(done,fb)}catch(e){fb()}}
+$('#heldList').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const id=b.closest('.hm').dataset.id,h=held.find(x=>x.id===id);if(!h)return;
+  if(b.dataset.act==='copy')copyText(h.x,b);
+  if(b.dataset.act==='del'){held=held.filter(x=>x.id!==id);store.set('held',held);renderHeld()}
+  if(b.dataset.act==='edit'){$('#hMsg').value=h.x;$('#hTo').value=h.to;held=held.filter(x=>x.id!==id);store.set('held',held);renderHeld();$('#v-hold').scrollTop=0;$('#hMsg').focus()}});
+
+/* ---- kind words jar ---- */
+const KL={said:'Someone said this',win:'This went well',me:'From your calmer self'};
+let jo=[],ji=0;
+function jarNext(){if(!jar.length){$('#jarShow').textContent='Your jar is empty. Add something kind below.';return}
+  if(ji>=jo.length){jo=jar.map((_,i)=>i).sort(()=>Math.random()-.5);ji=0}const w=jar[jo[ji++]];const el=$('#jarShow');
+  el.style.opacity=0;setTimeout(()=>{if(!w)return;el.innerHTML=`<div>${esc(w.x)}<small>${KL[w.k]||''}</small></div>`;el.style.opacity=1},180)}
+function renderJar(){$('#jarList').innerHTML=jar.slice().reverse().map(w=>`<li><p><small>${KL[w.k]||''}</small>${esc(w.x)}</p><button class="x" data-del="${w.id}" aria-label="Remove">✕</button></li>`).join('')}
+$('#jarNext').addEventListener('click',jarNext);
+$('#jAdd').addEventListener('click',()=>{const x=$('#jText').value.trim();if(!x){$('#jText').focus();return}jar.push({id:String(Date.now()),k:$('#jKind').value,x});store.set('jar',jar);$('#jText').value='';jo=[];renderJar();
+  $('#jarShow').innerHTML=`<div>${esc(x)}<small>${KL[$('#jKind').value]}</small></div>`});
+$('#jarList').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;jar=jar.filter(w=>w.id!==b.dataset.del);store.set('jar',jar);jo=[];renderJar()});
+
+/* ---- patterns ---- */
+let cc=false;
+function renderPat(){const n=log.length;$('#pN').textContent=n;$('#pB').textContent=n?(log.reduce((s,x)=>s+x.b,0)/n).toFixed(1):'–';$('#pA').textContent=n?(log.reduce((s,x)=>s+x.a,0)/n).toFixed(1):'–';
+  const counts={};log.forEach(x=>counts[x.c]=(counts[x.c]||0)+1);const mx=Math.max(1,...Object.values(counts));
+  $('#pEmpty').hidden=n>0;
+  $('#pBars').innerHTML=Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="bar"><small><span>${esc(CATS[k]?CATS[k][0]:k)}</span><span>${v}</span></small><div><i style="width:${v/mx*100}%"></i></div></div>`).join('');
+  cc=false;$('#pClr').innerHTML=n?'<button class="lnk" id="pc">Clear history</button>':''}
+$('#pClr').addEventListener('click',e=>{if(e.target.id!=='pc')return;if(!cc){cc=true;e.target.textContent='Tap again to delete all history';return}log=[];store.set('log',log);renderPat()});
+
+show();
+}
+</script>
+</body>
+</html>

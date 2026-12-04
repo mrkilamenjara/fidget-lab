@@ -27,3 +27,15 @@ The app is one web page: `fieldguide/src/main/assets/index.html`. Download
 
 A memory aid, not a procedure: site procedures, the SDS and the manufacturer's
 manual always come first.
+
+# Ebb (`ebb/`)
+
+For OCD: ride out an urge with a timed wait, slow breathing, uncertainty statements
+(no reassurance, which tends to feed OCD), unhooking a stuck thought, and progress.
+Not treatment; ERP therapy is the main evidence-based treatment for OCD.
+
+# Soft Landing (`softlanding/`)
+
+For rejection sensitivity: a four-step "right now" flow (name it, breathe, check the
+story, kind words), a message holder that locks impulsive messages for a while, a jar of
+kind words, and a patterns view. Not treatment.
